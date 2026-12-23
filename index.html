@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b111c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Shadi Fazeli — Computer Science & Engineering student at KOREATECH. Proficient in Python, C# and C; learning machine learning and deep learning; passionate about robotics. Python projects, a Rock–Paper–Scissors mini game, a Morning Briefing Bot case study, and more.">
+  <meta property="og:title" content="Shadi Fazeli — Developer Portfolio">
+  <meta property="og:description" content="Developer portfolio: Python, C# and C · AI learning · robotics interest · academic team projects.">
+  <meta property="og:type" content="website">
+  <meta name="author" content="Shadi Fazeli">
+  <title>Shadi Fazeli | Developer Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    :root {
+      --bg:#090e17; --bg2:#0d1420; --panel:#121b29; --panel2:#162234; --line:#263649;
+      --text:#f0f4fa; --muted:#9faec0; --quiet:#71869c; --mint:#88efce; --violet:#b9a8fb; --sky:#8dbaff;
+      --shadow:0 28px 65px rgba(0,0,0,.25); --radius:22px;
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:88px}
+    body {margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans KR',system-ui,-apple-system,sans-serif;line-height:1.65;overflow-x:hidden}
+    body::before {content:"";position:absolute;left:-200px;top:120px;width:630px;height:630px;border-radius:50%;background:radial-gradient(circle,rgba(92,111,251,.11),transparent 65%);pointer-events:none}
+    ::selection {background:var(--mint);color:#07161a}
+    a {color:inherit;text-decoration:none}
+    button {font:inherit}
+    button,a { -webkit-tap-highlight-color:transparent }
+    :focus-visible {outline:3px solid var(--mint);outline-offset:4px}
+    img,svg {max-width:100%}
+    .container {width:min(1180px,calc(100% - 48px));margin:0 auto}
+    .skip {position:absolute;left:-9999px;top:10px;z-index:200;background:white;color:#000;padding:10px 20px}
+    .skip:focus {left:14px}
+    .progress {position:fixed;z-index:1000;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--mint),var(--sky),var(--violet));pointer-events:none}
+    .nav-wrap {position:sticky;top:0;z-index:100;background:rgba(9,14,23,.85);border-bottom:1px solid rgba(141,186,255,.09);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+    nav {display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:75px}
+    .brand {display:inline-flex;align-items:center;gap:10px;font:700 1.37rem 'Space Grotesk',sans-serif;letter-spacing:-.05em;white-space:nowrap}
+    .brand-mark {display:grid;place-items:center;width:36px;height:36px;background:var(--mint);color:#081b21;border-radius:11px;font-size:.9rem;font-weight:800;letter-spacing:-.08em}
+    .brand .dot {color:var(--mint)}
+    .nav-links {display:flex;align-items:center;gap:29px}
+    .nav-links a {color:#c2cfdd;font-size:.87rem;font-weight:600;transition:color .2s}
+    .nav-links a:hover {color:var(--mint)}
+    .nav-links .nav-cta {background:rgba(136,239,206,.1);border:1px solid rgba(136,239,206,.28);color:var(--mint);padding:10px 15px;border-radius:12px}
+    .menu-toggle {display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer}
+    .eyebrow {display:flex;align-items:center;gap:10px;color:var(--mint);font:700 .74rem 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow::before {content:"";display:inline-block;width:21px;height:1px;background:var(--mint)}
+    h1,h2,h3,h4,p {margin-top:0}
+    h1,h2,h3 {font-family:'Space Grotesk','Noto Sans KR',sans-serif;letter-spacing:-.048em}
+    h1 {font-size:clamp(3.7rem,7.35vw,7.5rem);line-height:1.035;letter-spacing:-.083em;margin:20px 0 24px}
+    h2 {font-size:clamp(2.2rem,4.4vw,4.3rem);line-height:1.13;margin:17px 0 20px}
+    h3 {font-size:1.35rem;line-height:1.25}
+    p {color:var(--muted)}
+    .hero {position:relative;padding:105px 0 88px;overflow:hidden}
+    .hero::after {content:"";position:absolute;right:-300px;top:-350px;width:950px;height:950px;background:radial-gradient(circle,rgba(77,151,218,.08),transparent 70%);z-index:-1}
+    .hero-grid {display:grid;grid-template-columns:1.07fr .93fr;align-items:center;gap:54px}
+    .hero h1 span {display:block;background:linear-gradient(110deg,#efffff 0%,var(--mint) 47%,var(--sky) 94%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-intro {font-size:1.15rem;max-width:620px;line-height:1.8}
+    .hero-info {margin-top:28px;color:#d6e2ee;font-size:.95rem}
+    .hero-info span {color:var(--mint)}
+    .actions {display:flex;flex-wrap:wrap;gap:13px;margin-top:33px}
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:11px 19px;border-radius:12px;border:1px solid transparent;font-size:.9rem;font-weight:800;transition:transform .2s,background .2s,border-color .2s}
+    .btn:hover {transform:translateY(-3px)}
+    .btn-primary {background:var(--mint);color:#09252a;box-shadow:0 12px 30px rgba(94,224,184,.16)}
+    .btn-ghost {color:#edf6ff;border-color:#34485d;background:rgba(255,255,255,.02)}
+    .btn-ghost:hover {border-color:var(--sky)}
+    .btn-sm {font-size:.84rem;min-height:39px;padding:8px 13px}
+    .hero-kpis {display:flex;flex-wrap:wrap;gap:30px;margin-top:62px}
+    .hero-kpi {padding-right:32px;border-right:1px solid var(--line)}
+    .hero-kpi:last-child {border:none;padding:0}
+    .hero-kpi strong {display:block;color:#effafa;font:700 1.6rem 'Space Grotesk',sans-serif;letter-spacing:-.05em}
+    .hero-kpi small {color:var(--quiet);font-size:.78rem}
+    .hero-visual {position:relative;min-height:495px;display:grid;place-items:center}
+    .orb {width:min(465px,100%);height:465px;border-radius:50%;position:absolute;background:radial-gradient(circle at 35% 25%,rgba(135,240,215,.18),rgba(105,129,229,.1) 40%,transparent 67%);border:1px solid rgba(136,239,206,.11);box-shadow:0 0 0 33px rgba(138,184,250,.024),0 0 0 70px rgba(138,184,250,.025);animation:glow 8s ease-in-out infinite alternate}
+    @keyframes glow {to{transform:scale(1.055);filter:hue-rotate(12deg)}}
+    .main-art {width:86%;z-index:1;position:relative;background:linear-gradient(144deg,rgba(34,52,72,.97),rgba(13,25,38,.98));border:1px solid #38536b;border-radius:28px;box-shadow:0 35px 70px #0207107d;overflow:hidden;transform:rotate(-3deg);animation:float 7s ease-in-out infinite}
+    @keyframes float {50%{transform:translateY(-13px) rotate(-2deg)}}
+    .art-top {display:flex;align-items:center;gap:7px;padding:16px 18px;border-bottom:1px solid #314158}
+    .art-top i {width:8px;height:8px;border-radius:50%;background:#ec7c8a}
+    .art-top i:nth-child(2){background:#f6c774}.art-top i:nth-child(3){background:#78ddc0}
+    .art-top span {margin-left:auto;color:#91a2b7;font:600 .69rem 'Space Grotesk',sans-serif;letter-spacing:.05em}
+    .art-body {padding:35px 30px 27px}
+    .art-hello {font-size:.7rem;font-weight:800;color:var(--mint);letter-spacing:.18em;text-transform:uppercase}
+    .art-initial {font:700 clamp(5.5rem,10vw,8rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.15em;padding:10px 0 16px;background:linear-gradient(140deg,#e3fff7,var(--mint) 50%,var(--sky));background-clip:text;color:transparent}
+    .art-name {font:700 1.13rem 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#f7feff}
+    .art-sub {font-size:.85rem;color:#9fb5c8;margin-top:3px}
+    .art-divider {height:1px;background:#385067;margin:25px 0}
+    .art-code {font:500 .78rem/2 'Courier New',monospace;color:#d4e9f1;word-break:break-word}
+    .art-code .variable {color:#9bc6ff}.art-code .string {color:#a6f4d6}.art-code .comment {color:#8097a9}
+    .art-foot {margin-top:27px;display:flex;gap:7px;flex-wrap:wrap}
+    .tiny-pill {border:1px solid #48627a;border-radius:30px;color:#b6cbdc;font-size:.72rem;padding:4px 9px}
+    .floating-chip {position:absolute;z-index:2;background:#eafff8;color:#153a3a;padding:10px 17px;border-radius:13px;font-weight:800;font-size:.78rem;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+    .floating-chip.chip-a {right:0;top:35px;transform:rotate(7deg)}
+    .floating-chip.chip-b {left:2px;bottom:52px;transform:rotate(-7deg);background:#d9e9ff;color:#203b67}
+    .ticker {border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;background:#101925}
+    .ticker-inner {display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .ticker b {color:#bed6e7;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
+    .ticker-codes {display:flex;gap:24px;flex-wrap:wrap;color:#91a7bd;font:600 .78rem 'Space Grotesk',sans-serif}
+    .ticker-codes span::before {content:'✦';color:var(--mint);margin-right:9px}
+    section {padding:110px 0}
+    .section-heading {display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:38px}
+    .section-heading p {max-width:420px;margin:0;font-size:.95rem}
+    .section-heading h2 {margin-bottom:0}
+    .about-layout {display:grid;grid-template-columns:1fr 1fr;gap:23px}
+    .card {background:linear-gradient(160deg,rgba(23,34,48,.94),rgba(14,23,36,.97));border:1px solid var(--line);border-radius:var(--radius);padding:31px;box-shadow:0 12px 40px rgba(0,0,0,.065)}
+    .card p:last-child {margin-bottom:0}
+    .about-quote {font:600 clamp(1.35rem,2.5vw,2.05rem)/1.45 'Space Grotesk',sans-serif;color:#e8f6f5;letter-spacing:-.04em;margin-bottom:24px}
+    .about-quote span {color:var(--mint)}
+    .about-pills {display:flex;gap:9px;flex-wrap:wrap;margin-top:21px}
+    .pill {border:1px solid #34475d;color:#bcd0e1;border-radius:99px;font-size:.77rem;font-weight:700;padding:6px 12px;background:#142236}
+    .info-list {display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:16px;font-size:.92rem}
+    .info-list dt {color:var(--quiet)}.info-list dd {margin:0;color:#e9f0f6;font-weight:600}
+    .work {padding-top:54px}
+    .featured-card {display:grid;grid-template-columns:1fr 1fr;min-height:420px;overflow:hidden;border-radius:28px;border:1px solid #3b625c;background:linear-gradient(130deg,#153932,#132b36 57%,#182643);position:relative}
+    .featured-card .feat-copy {padding:46px;z-index:1}
+    .featured-card .feat-copy h3 {font-size:clamp(2.1rem,3.45vw,3.55rem);margin:16px 0 17px}
+    .featured-card .feat-copy p {max-width:465px}
+    .featured-card .eyebrow {color:#b2ffde}
+    .feat-visual {position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:32px}
+    .feat-visual::before {content:"";width:430px;height:430px;position:absolute;border:1px dashed rgba(146,244,215,.3);border-radius:50%;box-shadow:0 0 0 55px rgba(171,234,245,.023),0 0 0 120px rgba(171,234,245,.02)}
+    .demo-window {position:relative;width:min(100%,430px);background:#0c1c27;border:1px solid #416278;border-radius:16px;box-shadow:0 35px 50px #051417a6;transform:rotate(4deg);overflow:hidden}
+    .demo-top {display:flex;gap:6px;align-items:center;background:#172b39;padding:12px}
+    .demo-top i {width:7px;height:7px;border-radius:50%;background:#e8889b}
+    .demo-top i:nth-child(2){background:#e2c47a}.demo-top i:nth-child(3){background:#7bdbbb}
+    .demo-top span {margin-left:auto;font-size:.68rem;color:#9aadc1}
+    .demo-main {padding:27px}
+    .demo-meta {display:flex;justify-content:space-between;color:#b7d8df;font-size:.76rem}
+    .demo-icon {margin:22px 0 8px}
+    .demo-temp {font:700 3.75rem 'Space Grotesk',sans-serif;letter-spacing:-.06em;line-height:1.1}
+    .demo-desc {color:#c6d8e3;font-size:.86rem}
+    .demo-status {display:inline-flex;align-items:center;gap:8px;color:#91e8c5;font-size:.77rem;margin-top:13px}
+    .status-dot {width:7px;height:7px;border-radius:50%;background:#91e8c5;box-shadow:0 0 0 4px rgba(145,232,197,.1)}
+    .demo-caption {font-size:.72rem;color:#7e9aaf;display:block;margin-top:8px}
+    .project-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .project {display:flex;flex-direction:column;gap:16px;min-height:248px;transition:border-color .3s,transform .3s}
+    .project:hover {border-color:#4b7b84;transform:translateY(-5px)}
+    .project-symbol {display:grid;place-items:center;width:48px;height:48px;border-radius:13px;font:700 1.4rem 'Space Grotesk',sans-serif;background:rgba(147,194,255,.13);color:#b4d4ff}
+    .project:nth-child(2) .project-symbol {background:rgba(169,146,242,.14);color:#c7b6ff}
+    .project:nth-child(3) .project-symbol {background:rgba(139,237,197,.13);color:#a9ffdb}
+    .project h3 {margin:0;font-size:1.36rem;overflow-wrap:anywhere}
+    .project p {font-size:.88rem;line-height:1.75;flex:1;margin:0}
+    .project a {color:var(--mint);font-size:.88rem;font-weight:800;display:inline-flex;gap:7px}
+    .tagline {margin:0;color:#a7bed0}
+    .case {position:relative;padding-top:130px;background:linear-gradient(180deg,#0d1623,#090e17 13%)}
+    .case-intro {border-top:1px solid var(--line);padding-top:100px}
+    .case-head {display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end;margin-bottom:33px}
+    .case-head h2 {margin-bottom:0}
+    .case-head p {margin-bottom:0}
+    .case-bar {display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 35px}
+    .case-bar span {font-size:.78rem;font-weight:600;border:1px solid #36546c;border-radius:99px;padding:5px 11px;background:#102030;color:#b4c8dc}
+    .flow-panel {padding:31px;border:1px solid #344b5c;background:#101c2b;border-radius:24px}
+    .flow-label {font-size:.76rem;letter-spacing:.12em;color:var(--mint);text-transform:uppercase;font-weight:800;margin-bottom:20px}
+    .flow-row {display:flex;align-items:stretch;justify-content:center;gap:9px;flex-wrap:wrap}
+    .flow-node {border:1px solid #3b5068;background:#192a3e;border-radius:13px;text-align:center;padding:14px 13px;flex:1;min-width:132px;display:grid;place-content:center;gap:5px}
+    .flow-node b {font-size:.89rem}.flow-node small {color:#9db0c4;font-size:.73rem}
+    .flow-node.mine {background:#173e3a;border-color:#66bfa6;box-shadow:inset 0 0 0 1px #65bb9d28}
+    .flow-arrow {color:var(--mint);font-size:1.1rem;align-self:center}
+    .case-note {margin:19px 0 0;color:#a9bbcc;font-size:.85rem}
+    .case-note strong {color:#ddfff2}
+    .case-chapter {margin-top:80px}
+    .chapter-label {display:flex;align-items:center;gap:12px;font:700 .8rem 'Space Grotesk',sans-serif;color:var(--mint);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+    .chapter-label span {display:grid;place-items:center;width:30px;height:30px;background:#193c38;border:1px solid #356e61;border-radius:9px;letter-spacing:0}
+    .chapter-title {font-size:clamp(1.6rem,3vw,2.5rem);margin:0 0 15px}
+    .chapter-desc {max-width:830px;color:#aabed1}
+    .feature-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+    .feature {padding:23px;background:#142030;border:1px solid #2b3e53;border-radius:18px}
+    .feature .index {font:700 .8rem 'Space Grotesk';color:var(--mint)}
+    .feature b {display:block;font-size:.94rem;margin:18px 0 7px;color:#f1f6fa}
+    .feature p {font-size:.8rem;line-height:1.65;margin:0}
+    .code-layout {display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:stretch;margin-top:26px}
+    .code-layout .card {padding:25px}
+    .code-layout > * {min-width:0}
+    .code-layout .card, .code-layout .code-box {min-width:0;max-width:100%}
+    .steps {list-style:none;padding:0;margin:0;counter-reset:step}
+    .steps li {position:relative;padding:4px 0 18px 34px;color:#b4c6d6;font-size:.88rem}
+    .steps li::before {counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:4px;color:var(--mint);font:700 .8rem 'Space Grotesk'}
+    .steps li b {display:block;color:#eff7f9;margin-bottom:3px}
+    .code-box {background:#0b1521;border:1px solid #2b455b;border-radius:16px;overflow:hidden;min-width:0}
+    .code-head {display:flex;gap:9px;align-items:center;justify-content:space-between;padding:12px 16px;background:#152336;border-bottom:1px solid #2a3c50;color:#9fb2c5;font:600 .76rem 'Space Grotesk'}
+    .code-head .file-icon {color:var(--mint)}
+    .copy-btn {cursor:pointer;color:var(--mint);border:1px solid #3d625b;background:#173530;padding:5px 10px;border-radius:8px;font-size:.7rem;font-weight:800;white-space:nowrap}
+    pre {font:500 .79rem/1.8 'Cascadia Code',Consolas,'Courier New',monospace;overflow:auto;padding:21px;margin:0;white-space:pre;tab-size:2;color:#d2e5f2}
+    code {font:inherit}
+    pre code {display:block;max-width:100%;min-width:0}
+    .note {padding:17px 20px;border:1px solid rgba(143,227,196,.22);border-left:3px solid var(--mint);background:#142c2b;border-radius:0 13px 13px 0;color:#bfd7d1;font-size:.85rem;margin:17px 0}
+    .tech-tabs {display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;margin-bottom:15px}
+    .tech-tab {cursor:pointer;border:1px solid #35485d;background:#152234;color:#a7bed2;padding:10px 15px;border-radius:10px;font-size:.85rem;font-weight:750}
+    .tech-tab[aria-selected='true'] {background:#1d4942;border-color:var(--mint);color:#c5ffeb}
+    .tab-panel[hidden] {display:none!important}
+    .two-col {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .test-result {background:radial-gradient(circle at 100% 0,rgba(91,211,164,.07),transparent 50%),#121e2d}
+    .mini-label {font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:800}
+    .test-result h3 {margin:13px 0 11px}
+    .test-result p {font-size:.86rem}
+    .test-result pre {padding:20px 0;color:#b6f3db;font-size:.82rem}
+    .lesson-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    .lesson-grid .card {height:100%}
+    .lesson-grid h3 {margin-bottom:14px}
+    .lesson-grid p,.lesson-grid li {font-size:.9rem;color:#b4c5d5}
+    .lesson-grid ul {padding-left:19px;margin:0}.lesson-grid li {margin-bottom:8px}
+    .languages {background:linear-gradient(180deg,#090e17,#111b2a 54%,#0a101b);border-top:1px solid rgba(169,197,235,.07)}
+    .lang-grid {display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:37px}
+    .lang-card {padding:26px 19px;background:linear-gradient(145deg,#192638,#121d2d);border:1px solid #314256;border-radius:19px;min-width:0}
+    .lang-card .flag {font-size:1.7rem;margin-bottom:25px;display:block}
+    .lang-card h3 {font-size:1.12rem;margin-bottom:7px;letter-spacing:-.02em}
+    .lang-card p {font-size:.78rem;line-height:1.6;margin:0;color:#acc0d4}
+    .lang-card .level {display:inline-block;margin-top:15px;color:var(--mint);font-size:.76rem;font-weight:800}
+    .skills-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+    .skills-grid h3 {font-size:1rem;margin:0 0 14px}
+    .contact {padding:88px 0 100px;text-align:center}
+    .contact-box {padding:62px 30px;background:radial-gradient(circle at 50% 0,rgba(137,240,206,.12),transparent 55%),linear-gradient(130deg,#13283a,#18243a);border:1px solid #36586a;border-radius:29px}
+    .contact-box .eyebrow {justify-content:center}.contact-box h2 {margin:18px 0}.contact-box p {max-width:520px;margin:0 auto 24px}
+    footer {border-top:1px solid var(--line);padding:28px 0 35px;color:#8ca0b4;font-size:.8rem}
+    .footer-inner {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-links {display:flex;gap:21px}.footer-links a:hover {color:var(--mint)}
+    .top-button {position:fixed;right:23px;bottom:22px;width:44px;height:44px;border-radius:13px;background:#1b3c37;border:1px solid #517d6f;color:var(--mint);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:70}
+    .top-button.visible {opacity:1;transform:none;pointer-events:auto}
+    .reveal {opacity:0;transform:translateY(20px);transition:opacity .65s ease, transform .65s ease}
+    .reveal.seen {opacity:1;transform:translateY(0)}
+    @media(max-width:1030px){.hero-grid{gap:30px}.hero-visual{min-height:410px}.orb{height:360px;width:360px}.project-grid{grid-template-columns:repeat(2,1fr)}.project-grid .project:last-child{grid-column:span 2}.feature-grid{grid-template-columns:repeat(2,1fr)}.lang-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:800px){.container{width:min(100% - 36px,1180px)}.menu-toggle{display:block}.nav-links{display:none;position:absolute;left:18px;right:18px;top:76px;border:1px solid var(--line);background:#121f30;padding:18px;flex-direction:column;align-items:stretch;border-radius:16px;gap:13px;box-shadow:var(--shadow)}.nav-links.open{display:flex}.hero{padding:70px 0 65px}.hero-grid,.about-layout,.featured-card,.case-head,.code-layout,.two-col,.lesson-grid,.skills-grid{grid-template-columns:minmax(0,1fr)}.hero-visual{min-height:420px}.main-art{max-width:410px}.hero-kpis{margin-top:37px}.featured-card .feat-copy{padding:35px}.feat-visual{min-height:360px}.case{padding-top:40px}.case-intro{padding-top:80px}section{padding:80px 0}.section-heading{align-items:start;flex-direction:column;gap:12px}.flow-row{gap:6px}.flow-node{min-width:135px}.flow-arrow{display:none}}
+    @media(max-width:550px){.container{width:calc(100% - 28px)}.hero{padding:48px 0 55px}h1{font-size:clamp(3.3rem,14vw,5.5rem)}.hero-intro{font-size:1rem}.hero-visual{min-height:350px}.orb{width:280px;height:280px}.main-art{width:85%}.art-body{padding:22px}.floating-chip{font-size:.69rem;padding:8px 10px}.floating-chip.chip-a{top:8px;right:-4px}.floating-chip.chip-b{bottom:7px;left:-4px}.hero-kpis{gap:14px}.hero-kpi{padding-right:17px}.hero-kpi strong{font-size:1.25rem}.hero-kpi small{font-size:.69rem}.ticker-codes{gap:12px}.ticker b{width:100%}.card{padding:23px}.featured-card .feat-copy{padding:26px}.feat-visual{padding:12px;min-height:290px}.demo-main{padding:18px}.demo-temp{font-size:2.9rem}.project-grid,.feature-grid,.lang-grid{grid-template-columns:1fr}.project-grid .project:last-child{grid-column:auto}.lang-grid{grid-template-columns:repeat(2,1fr)}.lang-card{padding:20px 14px}.flow-row{flex-direction:column}.case-chapter{margin-top:61px}.flow-node{min-height:67px}.skills-grid{grid-template-columns:1fr}pre{font-size:.7rem;padding:15px}.contact-box{padding:40px 20px}.top-button{right:12px;bottom:13px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  
+    .skills-section{padding:50px 0 100px;background:radial-gradient(circle at 72% 20%,rgba(71,159,156,.09),transparent 40%)}
+    .skills-section h2{margin-bottom:0}.accent-title{color:var(--mint)}
+    .skill-showcase{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+    .skill-panel{position:relative;overflow:hidden;min-width:0}
+    .skill-panel::before{content:'';position:absolute;right:-70px;top:-75px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(108,216,187,.08),transparent 70%);pointer-events:none}
+    .skill-panel-top{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap}
+    .skill-state{color:#a6f1d4;border:1px solid #477d68;background:#1b3931;border-radius:99px;padding:5px 11px;font-size:.73rem;font-weight:800}
+    .skill-state.in-progress{color:#c6d8ff;background:#1d2c49;border-color:#40577d}
+    .skill-icons,.learning-list{display:grid;gap:12px}
+    .skill-lang,.learn-item{display:flex;gap:15px;align-items:center;background:#172738;border:1px solid #2c4359;border-radius:15px;padding:14px;min-width:0}
+    .skill-glyph{display:grid;place-items:center;flex:0 0 47px;height:47px;border-radius:12px;background:#264f58;color:#bdf5db;font:800 1.08rem 'Space Grotesk',sans-serif}
+    .skill-glyph.sharp{color:#e4d1ff;background:#503b68}.skill-glyph.lang-c{color:#d6e8ff;background:#344b78}
+    .skill-lang strong,.learn-item strong{display:block;font-size:1rem;color:#eef8fc}
+    .skill-lang small,.learn-item small{display:block;margin-top:3px;color:#a7bcd0;font-size:.8rem;line-height:1.5}
+    .skill-footnote{font-size:.76rem;margin:19px 0 0;color:#899eb3}
+    .learn-symbol{display:grid;place-items:center;flex:0 0 47px;height:47px;border:1px solid #4f6694;border-radius:12px;color:#bcd1ff;background:#253554;font:800 .92rem 'Space Grotesk',sans-serif}
+    .learn-status{margin-left:auto;flex:0 0 auto;color:#8fb5ef;font-size:.72rem;font-weight:750}
+    .robot-callout{display:flex;gap:13px;margin-top:17px;border:1px solid #43615f;border-radius:15px;background:linear-gradient(120deg,#193835,#172c38);padding:19px}
+    .robot-icon{display:grid;place-items:center;border:1px solid #5ca99a;border-radius:12px;height:36px;min-width:36px;color:var(--mint);font-size:1.2rem}
+    .robot-callout strong{color:#ebfff7}.robot-callout p{margin:6px 0 0;font-size:.83rem;line-height:1.65}
+    @media(max-width:800px){.skill-showcase{grid-template-columns:1fr}}
+    @media(max-width:550px){.skills-section{padding:35px 0 70px}.skill-panel{padding:20px}.learn-item{flex-wrap:wrap}.learn-status{margin-left:62px}}
+
+    /* 2026 refined personal portfolio · photo-based hero */
+    :root{--mint:#91efd2;--bg:#0b111c;--bg2:#111d2b}
+    .hero{padding-top:94px;padding-bottom:88px}
+    .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(370px,.88fr);gap:60px}
+    .hero h1{font-size:clamp(3.7rem,6.8vw,7.1rem);line-height:1.055}
+    .hero-info{display:flex;align-items:center;gap:10px}
+    .pulse-dot{display:inline-block;min-width:9px;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #91efd229}
+    .hero-visual.profile-stage{min-height:575px;max-width:520px;width:100%;margin:auto;position:relative;isolation:isolate}
+    .profile-stage .orb{height:425px;width:425px;z-index:-2;left:5%;top:5%;background:radial-gradient(circle at 45% 40%,#7c95ed30,#4fe4ba0b 54%,transparent 71%)}
+    .portrait-outline{position:absolute;inset:33px 39px 31px 25px;z-index:-1;border:1px solid #6bd7be47;border-radius:260px 260px 38px 38px;transform:rotate(-7deg)}
+    .portrait-card{position:relative;width:min(380px,78%);height:485px;margin:0;overflow:hidden;background:#d9e1f2;border-radius:220px 220px 28px 28px;box-shadow:0 48px 95px #00000078,0 0 0 1px #a5fbe45c;isolation:isolate}
+    .portrait-card::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent 0%,#09162210 25%,#07121fcf 83%,#07121ff2 100%);z-index:1;pointer-events:none}
+    .portrait-image{width:100%;height:100%;object-fit:cover;object-position:center 23%;display:block;filter:saturate(.93) contrast(1.03)}
+    .portrait-caption{position:absolute;bottom:0;left:0;right:0;z-index:2;color:#fff;display:flex;flex-direction:column;gap:3px;padding:29px 28px 23px;text-shadow:0 1px 8px #0b182655}
+    .portrait-name{font:700 1.45rem 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+    .portrait-name span{font-weight:400;font-size:1rem;color:var(--mint)}
+    .portrait-subtitle{font-size:.86rem;color:#dceaf2}
+    .portrait-caption-line{font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:#b8ffe1;margin-top:12px;display:flex;align-items:center;gap:9px}
+    .little-light{background:#9ef7d3;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 3px #9ef7d32a}
+    .photo-sticker{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:11px 15px;background:#e5fff4;color:#123c38;box-shadow:0 17px 40px #030b15a8;border:1px solid #fff6;border-radius:15px;font-size:.79rem;font-weight:800;line-height:1.2}
+    .photo-sticker small{font-size:.69rem;font-weight:600;color:#517c76}
+    .sticker-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#b6eedb;font-weight:800;font-size:1.17rem}
+    .sticker-university{right:-1%;top:16%;transform:rotate(6deg)}
+    .sticker-code{left:-12px;bottom:32%;background:#e8ebff;transform:rotate(-6deg);color:#34466c}
+    .sticker-code .sticker-icon{background:#d0d7fb;color:#3d518a}
+    .photo-bottom-label{position:absolute;bottom:9px;right:5px;font:600 .62rem 'Space Grotesk',sans-serif;color:#7994aa;letter-spacing:.13em}
+    .rps-card .rps-symbol{background:#3a325b;color:#e8d9ff}
+    .project-credit{display:block;color:#7e98ab;font-size:.7rem;margin-top:-9px}
+    .playground{margin-top:38px;padding:34px;display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:38px;border:1px solid #37635e;background:radial-gradient(circle at 90% 10%,#2f77602c,transparent 45%),linear-gradient(135deg,#142a2c,#111b2c);border-radius:28px;overflow:hidden}
+    .playground h3{font-size:clamp(2rem,3vw,3rem);line-height:1.14;margin:18px 0}
+    .playground-info p{max-width:400px;font-size:.9rem}
+    .playground-info p strong{color:#e5f6f2;font-weight:600}
+    .playground-repo{color:var(--mint);font-size:.84rem;font-weight:800}
+    .rps-game{background:#0b1523;border:1px solid #37525b;border-radius:21px;padding:22px;box-shadow:0 18px 35px #01051050}
+    .rps-game-top{display:flex;gap:15px;justify-content:space-between;font:700 .71rem 'Space Grotesk',sans-serif;color:#94b6b7;letter-spacing:.07em}
+    .rps-game-top b{color:#baf3de;padding:0 5px}
+    .rps-arena{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:23px 0 5px}
+    .rps-arena>div:not(.versus){display:grid;place-items:center;gap:12px}
+    .rps-avatar{font-size:.67rem;font-weight:800;color:#aec2d3;letter-spacing:.16em}
+    .rps-choice{width:83px;height:83px;border-radius:24px;display:grid;place-items:center;background:#1d3040;border:1px solid #3b586a;font-size:2.9rem;color:#8caab8}
+    .versus{font-weight:800;color:#70a6a1;font-size:.9rem}
+    .rps-outcome{text-align:center;color:#c6ddd8;font-size:.85rem;min-height:30px;margin:16px auto 14px}
+    .rps-outcome.is-win{color:#91efd2}.rps-outcome.is-loss{color:#f1a9ad}.rps-outcome.is-draw{color:#b5c9fc}
+    .rps-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .rps-controls button{cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;color:#ecfff7;background:#17362f;border:1px solid #47766b;border-radius:11px;min-height:49px;font-size:1.2rem;transition:transform .2s,border-color .2s,background .2s}
+    .rps-controls button span{font-size:.75rem;font-weight:750}
+    .rps-controls button:hover{transform:translateY(-2px);border-color:var(--mint);background:#235144}
+    .rps-controls button:active{transform:translateY(0)}
+    .rps-reset{background:none;border:none;color:#8da6b4;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:.76rem;padding:0;margin:17px auto 0;display:block}
+    @media(max-width:1100px){.hero-grid{gap:20px;grid-template-columns:minmax(0,1fr) minmax(330px,.89fr)}.hero-visual.profile-stage{min-height:520px}.portrait-card{width:78%;height:440px}}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-visual.profile-stage{height:505px;max-width:510px;min-height:505px;margin:34px auto 0}.portrait-card{height:457px;width:min(380px,76%)}.playground{grid-template-columns:1fr;gap:27px}.hero{padding-bottom:48px}}
+    @media(max-width:550px){.hero h1{font-size:clamp(3.35rem,13vw,5rem)}.hero-visual.profile-stage{min-height:415px;height:415px;margin:16px auto 0}.portrait-card{height:365px;width:74%;border-radius:160px 160px 23px 23px}.portrait-outline{inset:25px 28px 23px 20px}.portrait-caption{padding:22px 17px 18px}.portrait-name{font-size:1.1rem}.portrait-subtitle{font-size:.7rem}.portrait-caption-line{font-size:.56rem;letter-spacing:0}.photo-sticker{padding:8px;gap:6px;border-radius:10px;font-size:.63rem}.photo-sticker small{font-size:.57rem}.sticker-icon{width:24px;height:24px;border-radius:7px;font-size:.8rem}.sticker-university{right:-2%;top:18%}.sticker-code{left:-4px;bottom:30%}.photo-bottom-label{font-size:.5rem;bottom:1px}.playground{padding:20px;gap:18px}.playground h3{font-size:2rem}.rps-game{padding:17px 12px}.rps-choice{width:65px;height:65px;font-size:2.25rem;border-radius:17px}.rps-controls button{font-size:1rem;flex-direction:column;gap:2px;min-height:62px}.rps-controls button span{font-size:.69rem}.rps-game-top{font-size:.61rem}.portrait-card::after{background:linear-gradient(180deg,transparent 34%,#07121fe8 100%)}}
+    @media(max-width:550px){body::before{display:none}.profile-stage .orb{width:280px;height:280px;left:calc(50% - 140px);top:8%;animation:none}}
+    @media(prefers-reduced-motion:reduce){.profile-stage .orb{animation:none!important}}
+
+
+    [data-visible-lang="ko"]{display:none}
+    html[lang="ko"] [data-visible-lang="en"]{display:none}
+    html[lang="ko"] [data-visible-lang="ko"]{display:block}
+    /* Bilingual navigation, desktop + mobile */
+    .nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
+    .lang-switch{display:flex;align-items:center;gap:3px;padding:4px;border-radius:13px;background:#17283a;border:1px solid #3b526b;box-shadow:0 5px 14px #0003}
+    .lang-option{border:0;border-radius:9px;background:transparent;color:#a5b8cd;font-size:.75rem;font-weight:800;min-width:42px;padding:8px 10px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+    .lang-option.is-active{background:var(--mint);color:#0d282b;box-shadow:0 2px 8px #0005}
+    .lang-option:focus-visible{outline:2px solid white;outline-offset:1px}
+    html[lang=ko] body{font-family:'Noto Sans KR','DM Sans',system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+    html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{font-family:'Noto Sans KR','Space Grotesk',sans-serif;letter-spacing:-.045em}
+    html[lang=ko] .hero h1{font-size:clamp(2.8rem,5.6vw,5.7rem);letter-spacing:-.06em}
+    html[lang=ko] .section-heading h2{font-size:clamp(2rem,3.8vw,3.55rem)}
+    @media(min-width:801px){nav{gap:14px}.nav-links{gap:18px}.nav-links a{font-size:.82rem}.nav-actions{order:3;margin-left:0}}
+    @media(max-width:800px){.nav-actions{margin-left:auto}.nav-wrap nav{min-height:68px}.nav-links{top:69px;max-height:calc(100vh - 80px);overflow:auto}.lang-option{padding:8px 9px;min-width:40px}.menu-toggle{min-width:45px;white-space:nowrap}}
+    @media(max-width:410px){.brand{font-size:1.12rem}.brand-mark{height:31px;width:31px}.nav-wrap nav{gap:7px}.nav-actions{gap:6px}.lang-option{padding:8px 7px;min-width:34px;font-size:.71rem}.menu-toggle{padding:7px 9px;font-size:.78rem}.hero h1{overflow-wrap:anywhere}.hero-grid{gap:20px}.hero-kpis{gap:9px}.hero-kpi{padding-right:9px}.lang-card{padding:16px 12px}.rps-controls button{font-size:1rem;gap:4px}.rps-controls button span{font-size:.68rem}}
+    @media(max-width:350px){.brand{font-size:1rem}.brand-mark{width:27px;height:27px}.lang-switch{padding:2px}.lang-option{min-width:30px;padding:7px 5px}.menu-toggle{padding:7px}}
+    .lang-switch button,.menu-toggle{touch-action:manipulation}
+
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-mark">sf</span> shadi<span class="dot">.</span></a>
+      <div class="nav-actions" role="group" aria-label="Website language">
+      <div class="lang-switch" aria-label="Language selector">
+        <button type="button" class="lang-option is-active" data-site-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" class="lang-option" data-site-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="menu-toggle">☰ Menu</button>
+    </div>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Projects</a>
+        <a href="#case-study">Case study · 프로젝트</a>
+        <a href="#languages">Languages</a>
+        <a class="nav-cta" href="https://github.com/shadifazeli" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+    <div id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Computer Science · KOREATECH · South Korea</div>
+          <h1>Hi, I'm<br><span>Shadi Fazeli.</span></h1>
+          <p class="hero-intro" data-visible-lang="en">Computer Science & Engineering student at <strong style="color:#e6f6fb">KOREATECH</strong>. Proficient in <strong style="color:#e6f6fb">Python, C# and C</strong>, currently exploring <strong style="color:#e6f6fb">machine learning and deep learning</strong>, and passionate about <strong style="color:#e6f6fb">robotics</strong>.</p>
+        <p class="hero-intro" data-visible-lang="ko">한국기술교육대학교에서 컴퓨터공학을 공부하고 있습니다. <strong style="color:#e6f6fb">Python, C#, C</strong>를 활용할 수 있으며, 현재 <strong style="color:#e6f6fb">머신러닝과 딥러닝</strong>을 배우고 있습니다. 특히 <strong style="color:#e6f6fb">로보틱스</strong>에 관심이 많습니다.</p>
+          <p class="hero-info"><span class="pulse-dot" aria-hidden="true"></span> Building software, studying AI, and exploring the future of robotics.</p>
+          <div class="actions">
+            <a href="#work" class="btn btn-primary">Explore my projects <span aria-hidden="true">↗</span></a>
+            <a href="#case-study" class="btn btn-ghost">University case study ↓</a>
+          </div>
+          <div class="hero-kpis" aria-label="Profile highlights">
+            <div class="hero-kpi"><strong>04</strong><small>Selected projects</small></div>
+            <div class="hero-kpi"><strong>05</strong><small>Languages</small></div>
+            <div class="hero-kpi"><strong>07</strong><small>Morning Bot · Team</small></div>
+          </div>
+        </div>
+        <div class="hero-visual profile-stage" aria-label="Portrait of Shadi Fazeli">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="portrait-outline" aria-hidden="true"></div>
+          <figure class="portrait-card">
+            <img class="portrait-image" src="data:image/webp;base64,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" alt="Portrait of Shadi Fazeli" width="457" height="544" decoding="async" fetchpriority="high">
+            <figcaption class="portrait-caption">
+              <span class="portrait-name">SHADI FAZELI <span aria-hidden="true">↗</span></span>
+              <span class="portrait-subtitle">Computer Science &amp; Engineering</span>
+              <span class="portrait-caption-line"><span class="little-light" aria-hidden="true"></span> Building toward intelligent robotics</span>
+            </figcaption>
+          </figure>
+          <div class="photo-sticker sticker-university"><span class="sticker-icon" aria-hidden="true">✳</span><span>KOREATECH<br><small>South Korea</small></span></div>
+          <div class="photo-sticker sticker-code"><span class="sticker-icon" aria-hidden="true">{ }</span><span>Python · C# · C</span></div>
+          <span class="photo-bottom-label" aria-hidden="true">01010011 / ALWAYS CURIOUS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-label="Current interests"><div class="container ticker-inner"><b>What I'm working with</b><div class="ticker-codes"><span>Python</span><span>C#</span><span>C</span><span>Machine Learning</span><span>Deep Learning</span><span>Robotics</span></div></div></div>
+
+    <section id="about" class="container">
+      <div class="section-heading reveal"><div><div class="eyebrow">01 / Who I am</div><h2>A little about me.</h2></div><p>My university journey, the things I am learning, and the perspectives I bring to collaborative projects.</p></div>
+      <div class="about-layout">
+        <article class="card reveal">
+          <p class="about-quote">I believe good projects start with <span>curiosity</span> — and get better through debugging, teamwork, and practice.</p>
+          <p>I study Computer Science & Engineering at the Korea University of Technology and Education (KOREATECH). I am proficient in Python, C# and C. I am currently learning machine learning and deep learning, with a particular interest in robotics and intelligent systems.</p>
+          <p>In our Creative Engineering Design project, I worked on a Python weather-data module, investigated an API timeout, and tested a retry strategy. That experience taught me to care about reliability, not just successful output.</p>
+          <div class="about-pills"><span class="pill">Problem solving</span><span class="pill">Collaboration</span><span class="pill">Continuous learning</span></div>
+        </article>
+        <aside class="card reveal" aria-label="Profile details">
+          <div class="mini-label" style="margin-bottom:23px">Quick profile</div>
+          <dl class="info-list">
+            <dt>Name</dt><dd>Shadi Fazeli · 파젤리 샤디</dd>
+            <dt>University</dt><dd>KOREATECH (한국기술교육대학교)</dd>
+            <dt>Major</dt><dd>Computer Science & Engineering</dd>
+            <dt>Location</dt><dd>South Korea</dd>
+            <dt>Programming</dt><dd>Python · C# · C</dd>
+            <dt>Currently learning</dt><dd>Machine Learning · Deep Learning</dd>
+            <dt>Interest</dt><dd>Robotics &amp; intelligent systems</dd>
+            <dt>GitHub</dt><dd><a style="color:var(--mint)" href="https://github.com/shadifazeli" target="_blank" rel="noopener noreferrer">@shadifazeli ↗</a></dd>
+          </dl>
+          <div style="margin-top:30px;background:#1a2e3f;border-radius:15px;padding:18px;border:1px solid #30495d">
+            <span class="mini-label">Education highlight</span>
+            <p style="color:#d8e6f0;margin:8px 0 0;font-size:.9rem">Creative Engineering Design (창의적공학설계) — Team 7, 2026</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <section id="skills" class="skills-section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">Computer science / Technical profile</div><h2 id="skills-title">What I know.<br><span class="accent-title">What I'm learning.</span></h2></div>
+          <p>A snapshot of my programming strengths, the AI topics I'm studying, and the field that motivates me.</p>
+        </div>
+        <div class="skill-showcase">
+          <article class="card skill-panel reveal">
+            <div class="skill-panel-top"><span class="mini-label">01 / Programming languages</span><span class="skill-state">Proficient</span></div>
+            <div class="skill-icons" aria-label="Programming skills">
+              <div class="skill-lang"><span class="skill-glyph">Py</span><div><strong>Python</strong><small>Programming · APIs · automation</small></div></div>
+              <div class="skill-lang"><span class="skill-glyph sharp">C#</span><div><strong>C#</strong><small>Programming &amp; application logic</small></div></div>
+              <div class="skill-lang"><span class="skill-glyph lang-c">C</span><div><strong>C</strong><small>Programming fundamentals &amp; algorithms</small></div></div>
+            </div>
+            <p class="skill-footnote">Programming skills · 프로그래밍 언어</p>
+          </article>
+          <article class="card skill-panel learn-panel reveal">
+            <div class="skill-panel-top"><span class="mini-label">02 / Currently learning</span><span class="skill-state in-progress">In progress</span></div>
+            <div class="learning-list">
+              <div class="learn-item"><span class="learn-symbol">ML</span><div><strong>Machine Learning</strong><small>Studying how models learn patterns from data.</small></div><span class="learn-status">Learning</span></div>
+              <div class="learn-item"><span class="learn-symbol">DL</span><div><strong>Deep Learning</strong><small>Exploring neural networks and their applications.</small></div><span class="learn-status">Learning</span></div>
+            </div>
+            <div class="robot-callout"><span class="robot-icon" aria-hidden="true">✦</span><div><strong>Robotics is where I want to go.</strong><p>I'm especially interested in connecting software, AI, and robotics through future hands-on projects.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work container">
+      <div class="section-heading reveal"><div><div class="eyebrow">02 / Selected work</div><h2>Things I’ve built.</h2></div><p>From useful automations to simple games: a selection of projects, practice repositories and team collaborations.</p></div>
+      <article class="featured-card reveal">
+        <div class="feat-copy">
+          <div class="eyebrow">01 / Featured · University team project</div>
+          <h3>Morning<br>Briefing Bot</h3>
+          <p>A morning briefing system combining weather, assignment deadlines, Gemini-powered Korean summaries and Discord delivery. I built the weather-data module and investigated API timeouts.</p>
+          <div class="about-pills" style="margin-bottom:27px"><span class="pill">Python</span><span class="pill">Open-Meteo</span><span class="pill">Gemini API</span><span class="pill">Discord</span></div>
+          <a class="btn btn-primary" href="#case-study">See my contribution ↗</a>
+        </div>
+        <div class="feat-visual">
+          <div class="demo-window" aria-label="Illustration using a recorded weather test result">
+            <div class="demo-top"><i></i><i></i><i></i><span>weather.py · recorded test</span></div>
+            <div class="demo-main">
+              <div class="demo-meta"><span>GOOD MORNING ☀</span><span>Seoul, KR</span></div>
+              <svg class="demo-icon" width="92" height="77" viewBox="0 0 115 92" aria-hidden="true"><circle cx="81" cy="27" r="22" fill="#f6c76c"/><g stroke="#f6c76c" stroke-width="3" stroke-linecap="round"><path d="M81 0V5M81 49V54M54 27H60M103 27H110M62 8L66 13M98 42L103 47"/></g><path d="M27 71C7 71 3 46 24 39c4-30 49-31 57-4 25-3 35 32 8 36Z" fill="#cae4ee"/><path d="m34 76-5 11m27-11-5 11m27-11-5 11" stroke="#8ccfff" stroke-width="4" stroke-linecap="round"/></svg>
+              <div class="demo-temp">10.5°C</div>
+              <div class="demo-desc">Moderate drizzle</div>
+              <div class="demo-status"><span class="status-dot"></span> Status: success</div>
+              <small class="demo-caption">Past test output · not live weather</small>
+            </div>
+          </div>
+        </div>
+      </article>
+      <div class="project-grid">
+        <article class="card project reveal"><span class="project-symbol" aria-hidden="true">☁</span><h3>Weather Report / Python</h3><p>A personal GitHub repository related to weather reporting with Python. Explore the repository to see its files and current implementation.</p><div class="about-pills"><span class="pill">Python</span><span class="pill">Practice</span></div><a href="https://github.com/shadifazeli/weather_report_py" target="_blank" rel="noopener noreferrer">View repository ↗</a></article>
+        <article class="card project reveal"><span class="project-symbol" aria-hidden="true">#</span><h3>Prime Number / Python</h3><p>An early programming-practice repository focused on prime numbers and foundational Python problem-solving.</p><div class="about-pills"><span class="pill">Python</span><span class="pill">Logic</span></div><a href="https://github.com/shadifazeli/python-prime-number" target="_blank" rel="noopener noreferrer">View repository ↗</a></article>
+        <article class="card project rps-card reveal"><span class="project-symbol rps-symbol" aria-hidden="true">✊</span><h3>Rock · Paper · Scissors</h3><p>My contribution to a collaborative Python mini-game hub: implementing the Rock–Paper–Scissors game, practicing game rules, tests, and GitHub Pull Requests.</p><div class="about-pills"><span class="pill">Python</span><span class="pill">Game logic</span><span class="pill">Team project</span></div><a href="https://github.com/seeyeongson/GameHub_skeleton" target="_blank" rel="noopener noreferrer">Open team repository ↗</a><small class="project-credit">My role: Rock–Paper–Scissors · GitHub Mini Game Hub</small></article>
+      </div>
+      <div class="playground reveal" id="playground">
+        <div class="playground-info">
+          <div class="eyebrow">An interactive little extra</div>
+          <h3>Rock. Paper. Scissors.<br><span class="accent-title">Your move.</span></h3>
+          <p>Want to try a round? Choose a move and play against the browser. This is a small portfolio demo inspired by the classic game rules, <strong>not the original Python team-project code</strong>.</p>
+          <a class="playground-repo" href="https://github.com/seeyeongson/GameHub_skeleton" target="_blank" rel="noopener noreferrer">View original Python team project ↗</a>
+        </div>
+        <div class="rps-game" aria-label="Rock Paper Scissors interactive demo">
+          <div class="rps-game-top"><span>PLAYER <b>VS</b> COMPUTER</span><span id="rps-record">0 W · 0 L · 0 D</span></div>
+          <div class="rps-arena"><div><span class="rps-avatar">YOU</span><span class="rps-choice" id="user-choice" aria-hidden="true">?</span></div><div class="versus" aria-hidden="true">VS</div><div><span class="rps-avatar">BOT</span><span class="rps-choice" id="bot-choice" aria-hidden="true">?</span></div></div>
+          <div class="rps-outcome" id="rps-outcome" role="status" aria-live="polite">Choose your move to begin</div>
+          <div class="rps-controls"><button type="button" data-rps="rock" aria-label="Choose rock">✊ <span>Rock</span></button><button type="button" data-rps="paper" aria-label="Choose paper">✋ <span>Paper</span></button><button type="button" data-rps="scissors" aria-label="Choose scissors">✌️ <span>Scissors</span></button></div>
+          <button type="button" class="rps-reset" id="rps-reset">↻ Reset score</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-study" class="case" lang="ko">
+      <div class="container case-intro">
+        <div class="case-head reveal"><div><div class="eyebrow">03 / Academic project documentation</div><h2>Behind the<br><span style="color:var(--mint)">Morning Briefing Bot.</span></h2></div><p>창의적공학설계(AD) 7조 · 개인 프로젝트 소개<br><br>팀 프로젝트의 전체 구조와 제 담당인 날씨 데이터 수집, 문제 해결, 테스트 과정을 정리했습니다.</p></div>
+        <div class="case-bar reveal"><span>Team 07</span><span>KOREATECH</span><span>Python</span><span>Open-Meteo</span><span>requests</span><span>JSON</span><span>unittest.mock</span></div>
+        <div class="flow-panel reveal"><div class="flow-label">Architecture / 시스템 구성</div>
+          <div class="flow-row"><div class="flow-node"><b>GitHub Actions</b><small>예약 실행</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><b>main.py</b><small>메인 프로그램</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node mine"><b>weather.py ★</b><small>My module: Open-Meteo</small></div><div class="flow-node"><b>deadlines.json</b><small>D-day 계산</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><b>Gemini → Discord</b><small>브리핑 생성·전송</small></div></div>
+          <p class="case-note"><strong>My responsibility:</strong> 날씨 API 요청, JSON 처리, WMO 코드 변환, Timeout 재시도 및 Mock 테스트. D-day, Gemini, Discord, GitHub Actions는 팀 전체의 통합 기능입니다.</p>
+        </div>
+
+        <div class="case-chapter reveal"><div class="chapter-label"><span>01</span> 프로젝트 소개 / Overview</div><h3 class="chapter-title">하루를 시작하는 하나의 메시지.</h3><p class="chapter-desc">대학생이 아침마다 날씨와 과제·시험 마감일을 여러 앱에서 따로 확인해야 하는 불편함을 줄이기 위해 기획했습니다. Open-Meteo에서 날씨를 조회하고, 일정의 D-day를 계산한 뒤 Gemini API가 자연스러운 한국어 브리핑을 생성하고 Discord로 전송하는 구조입니다. GitHub Actions를 통한 오전 7시(KST) 예약 실행을 목표로 했습니다.</p>
+          <div class="feature-grid"><div class="feature"><div class="index">01 / MY WORK</div><b>날씨 정보</b><p>Open-Meteo API에서 현재 기온과 WMO 날씨 코드 조회</p></div><div class="feature"><div class="index">02 / TEAM</div><b>일정 D-day</b><p>deadlines.json 기준 과제·시험 마감일까지 남은 일수 계산</p></div><div class="feature"><div class="index">03 / TEAM</div><b>AI 메시지</b><p>Gemini API를 사용해 한국어 아침 브리핑 문장 생성</p></div><div class="feature"><div class="index">04 / TEAM</div><b>자동 전송</b><p>Discord Webhook 및 GitHub Actions 예약 실행 구성</p></div></div>
+        </div>
+
+        <div class="case-chapter reveal"><div class="chapter-label"><span>02</span> 프로그램 실행 방법 / How to run</div><h3 class="chapter-title">프로그램을 실행하는 방법.</h3><p class="chapter-desc">전체 프로그램은 팀 원본 저장소에서 실행합니다. 다음 안내는 Windows PowerShell / VS Code 기준입니다. 의존성 이름과 환경 변수의 정확한 설정은 팀 저장소의 최신 파일을 우선 확인해야 합니다.</p>
+          <div class="code-layout"><div class="card"><ol class="steps"><li><b>저장소 복제</b>팀 원본 Repository를 clone합니다.</li><li><b>가상환경 생성</b>Python 3 및 pip가 설치된 상태에서 .venv를 만듭니다.</li><li><b>라이브러리 설치</b>requirements.txt가 있다면 해당 파일을 기준으로 설치합니다.</li><li><b>환경 설정</b>.env.example이 제공되면 로컬 .env로 복사하고 인증 정보를 설정합니다.</li><li><b>프로그램 실행</b>날씨 모듈을 확인한 후 메인 프로그램을 실행합니다.</li></ol></div>
+            <div><div class="code-box"><div class="code-head"><span><span class="file-icon">●</span> PowerShell / example</span><button type="button" class="copy-btn" data-copy="install-code">Copy commands</button></div><pre><code id="install-code">git clone https://github.com/seeyeongson/ced_goodmornye.git
+cd ced_goodmornye
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# If requirements.txt exists:
+python -m pip install -r requirements.txt
+
+# Configure .env from .env.example if supplied,
+# using the exact variable names in that file.
+
+python weather.py
+python main.py</code></pre></div><div class="note">보안: 실제 API 키, Discord Webhook URL, .env 파일을 공개 GitHub에 올리지 않습니다. Open-Meteo 날씨 조회 자체에는 별도 API 키가 필요하지 않습니다.</div></div>
+          </div>
+        </div>
+
+        <div class="case-chapter reveal"><div class="chapter-label"><span>03</span> 개인 담당 역할 / My contribution</div><h3 class="chapter-title">weather.py: 데이터를 가져오고,<br>실패에도 대비하기.</h3><p class="chapter-desc">저는 Python의 requests 라이브러리로 Open-Meteo API를 호출하고 JSON 응답에서 temperature_2m과 weather_code를 추출했습니다. 숫자로 제공되는 날씨 코드를 사람이 이해할 수 있는 설명으로 변환했으며, 결과를 다른 모듈이 이용할 수 있도록 Dictionary 형식으로 반환하도록 구성했습니다. 특히 실제 발생한 Read Timeout을 한 번의 재시도로 처리하는 과정에 집중했습니다.</p>
+          <div class="tech-tabs" role="tablist" aria-label="Technical code examples"><button class="tech-tab" id="tab-api" role="tab" aria-controls="panel-api" aria-selected="true" data-tab="api">API + JSON</button><button class="tech-tab" id="tab-wmo" role="tab" aria-controls="panel-wmo" aria-selected="false" data-tab="wmo">WMO code</button><button class="tech-tab" id="tab-retry" role="tab" aria-controls="panel-retry" aria-selected="false" data-tab="retry">Timeout + Retry</button></div>
+          <div class="tab-panel" id="panel-api" role="tabpanel" aria-labelledby="tab-api"><div class="code-box"><div class="code-head"><span>weather.py · API + JSON (simplified illustration)</span><button type="button" class="copy-btn" data-copy="snippet-api">Copy code</button></div><pre><code id="snippet-api">import requests
+
+url = "https://api.open-meteo.com/v1/forecast"
+params = {
+    "latitude": 37.5665, "longitude": 126.9780,
+    "current": "temperature_2m,weather_code",
+    "timezone": "Asia/Seoul",
+}
+response = requests.get(url, params=params, timeout=10)
+response.raise_for_status()
+current = response.json()["current"]
+temperature = current["temperature_2m"]
+weather_code = current["weather_code"]</code></pre></div></div>
+          <div class="tab-panel" id="panel-wmo" role="tabpanel" aria-labelledby="tab-wmo" hidden><div class="code-box"><div class="code-head"><span>weather.py · WMO mapping (simplified illustration)</span><button type="button" class="copy-btn" data-copy="snippet-wmo">Copy code</button></div><pre><code id="snippet-wmo">weather_descriptions = {
+    0: "Clear sky",
+    1: "Mainly clear",
+    3: "Overcast",
+}
+weather = weather_descriptions.get(
+    weather_code, "Unknown weather"
+)
+
+# Illustrative return structure (not live data)
+result = {"city": "Seoul", "temperature": 10.4,
+          "weather": "Mainly clear", "status": "success"}</code></pre></div></div>
+          <div class="tab-panel" id="panel-retry" role="tabpanel" aria-labelledby="tab-retry" hidden><div class="code-box"><div class="code-head"><span>weather.py · Timeout retry (function excerpt, illustrative)</span><button type="button" class="copy-btn" data-copy="snippet-retry">Copy code</button></div><pre><code id="snippet-retry">try:
+    try:
+        response = requests.get(url, params=params, timeout=10)
+    except requests.exceptions.Timeout:
+        # Retry the same request once after a Timeout
+        response = requests.get(url, params=params, timeout=10)
+
+    response.raise_for_status()
+    data = response.json()
+    # Parse current data and create a success return value
+except (requests.exceptions.RequestException,
+        ValueError, KeyError, TypeError):
+    return {"city": "Seoul", "temperature": None,
+            "weather": "Weather information unavailable",
+            "status": "error"}</code></pre></div></div>
+          <p class="case-note">위 코드들은 <strong>원리 설명을 위한 축약 예시</strong>입니다. 최종 weather.py 전체 소스가 아니며, 실행하려면 실제 팀 저장소의 파일을 사용해야 합니다. 초기 서울 테스트 기준 예시로 작성했습니다.</p>
+          <div class="note">실제 팀 통합 중 <strong>Read timed out (read timeout=10)</strong> 문제가 발생했습니다. 첫 Timeout 시 같은 요청을 한 번 더 수행하고, 다시 실패하거나 다른 요청 오류가 발생하면 status: error를 반환하는 흐름을 검토했습니다. 모든 오류에서 자동 재시도하는 로직이라는 의미는 아닙니다.</div>
+        </div>
+
+        <div class="case-chapter reveal"><div class="chapter-label"><span>04</span> 테스트 / Testing</div><h3 class="chapter-title">성공만큼 중요한 것은<br>실패를 검증하는 일.</h3><p class="chapter-desc">기본 날씨 조회 결과와 Timeout 뒤 재시도 성공을 확인했습니다. Mock 테스트에서는 첫 요청에서 Timeout을 발생시키고 두 번째 요청이 성공하도록 구성해 요청 횟수 및 반환 상태를 확인했습니다.</p>
+          <div class="two-col" style="margin-top:26px"><div class="card test-result"><div class="mini-label">Recorded weather output</div><h3>Weather module · 정상 응답</h3><p>최종 발표 자료 4쪽에 기록된 당시 실행 결과입니다. 실시간 날씨가 아닙니다.</p><pre>===== MORNING WEATHER =====
+City: Seoul
+Temperature: 10.5
+Weather: Moderate drizzle
+Status: success</pre></div><div class="card test-result"><div class="mini-label">Mock test · unittest.mock</div><h3>Timeout → Retry → Success</h3><p>첫 요청 Timeout, 두 번째 요청 성공을 모의 테스트로 확인한 기록입니다.</p><pre>Requests: 2
+Status: success
+
+✓ Retry path checked</pre></div></div>
+          <p class="case-note">첫 요청 성공, 연속 Timeout, 손상된 JSON, 누락된 필수 키 등 모든 예외 상황이 검증된 것은 아닙니다. 팀 전체의 Gemini / Discord 통합 결과와 개인 날씨 모듈 테스트는 구분하여 기술했습니다.</p>
+        </div>
+
+        <div class="case-chapter reveal"><div class="chapter-label"><span>05</span> 느낀 점 및 향후 수정 / Reflection</div><h3 class="chapter-title">이번 프로젝트에서 배운 것.</h3><div class="lesson-grid"><article class="card"><h3>배운 점 · What I learned</h3><p>처음으로 여러 사람이 함께 만드는 프로그램에서 실제 외부 API를 담당하게 되었을 때, 온도만 가져오면 충분할 거라고 생각했습니다. 그러나 JSON 구조를 확인하고 WMO 코드를 설명으로 바꾸며, 다른 팀원의 모듈이 사용할 수 있도록 반환값을 설계하는 과정에서 생각보다 많은 것을 배웠습니다.</p><p>가장 기억에 남는 순간은 <strong>Read timed out</strong> 오류를 마주했을 때입니다. 단순히 코드를 다시 실행하는 대신 원인을 살펴보고 한 번 재시도하는 방식을 적용했습니다. 이후 <strong>unittest.mock</strong>을 사용해 첫 요청 실패·두 번째 요청 성공을 확인하면서 ‘작동하는 코드’와 ‘검증한 코드’의 차이를 느꼈습니다. Branch와 Pull Request로 수정 내용을 공유하며 협업의 중요성도 배웠습니다.</p><p>ChatGPT는 개념 학습, 오류 원인 파악, 코드 리뷰 및 테스트 방법을 이해하는 보조 도구로 활용했으며 실제 동작과 결과를 별도로 확인했습니다.</p></article><article class="card"><h3>개선 계획 · Next steps</h3><ul><li>오류 유형과 재시도 횟수를 남기는 구조적 Logging</li><li>Timeout 이외의 장애에 대한 적절한 Retry 정책</li><li>연속 실패·HTTP 오류·JSON 키 누락 테스트 확대</li><li>지역 좌표 및 환경 변수 유효성 검사 개선</li><li>날씨 조회 실패 상태를 사용자에게 더 명확히 전달</li><li>설치 및 디버깅 문서 보완</li></ul><p style="color:var(--mint);font-size:.8rem;margin-top:17px">※ 개선 계획이며 이미 구현 완료된 기능이 아닙니다.</p></article></div>
+        </div>
+
+        <div class="case-chapter reveal"><div class="chapter-label"><span>06</span> 소스 코드 및 참고 / Sources</div><h3 class="chapter-title">Explore the code.</h3><div class="actions"><a href="https://github.com/shadifazeli/morning-briefing-bot-ad" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Personal README ↗</a><a href="https://github.com/seeyeongson/ced_goodmornye" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Team repository ↗</a><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Open-Meteo docs ↗</a></div><p class="case-note">이 페이지는 개인 README와 팀 계획서·최종 발표 자료에 정리된 내용을 기반으로 제작한 정적 프로젝트 소개 사이트입니다. 실제 전체 코드와 최신 실행 설정은 팀 원본 저장소를 기준으로 확인해 주세요.</p></div>
+      </div>
+    </section>
+
+    <section id="languages" class="languages">
+      <div class="container">
+        <div class="section-heading reveal"><div><div class="eyebrow">04 / Communication</div><h2>Languages connect us.</h2></div><p>Working and studying across languages helps me learn from different people, perspectives, and technical resources.</p></div>
+        <div class="lang-grid">
+          <div class="lang-card reveal"><span class="flag" aria-hidden="true">✦</span><h3>Persian</h3><p>فارسی</p><span class="level">Native</span></div>
+          <div class="lang-card reveal"><span class="flag" aria-hidden="true">✦</span><h3>Arabic</h3><p>العربية</p><span class="level">Fluent</span></div>
+          <div class="lang-card reveal"><span class="flag" aria-hidden="true">✦</span><h3>English</h3><p>IELTS overall 7.0</p><span class="level">Fluent</span></div>
+          <div class="lang-card reveal"><span class="flag" aria-hidden="true">✦</span><h3>Korean</h3><p>한국어 · TOPIK 4급</p><span class="level">TOPIK Level 4</span></div>
+          <div class="lang-card reveal"><span class="flag" aria-hidden="true">✦</span><h3>French</h3><p>Français</p><span class="level">Beginner</span></div>
+        </div>
+        <div class="skills-grid"><div class="card reveal"><div class="mini-label">Development toolkit · 사용 기술</div><h3 style="margin-top:11px">Tools I have used in projects</h3><div class="about-pills"><span class="pill">Python</span><span class="pill">Git & GitHub</span><span class="pill">requests</span><span class="pill">REST APIs</span><span class="pill">JSON</span><span class="pill">Debugging</span><span class="pill">unittest.mock</span></div></div><div class="card reveal"><div class="mini-label">Learning &amp; curiosity</div><h3 style="margin-top:11px">Where I'm growing next</h3><p>I am learning machine learning and deep learning, and I am particularly interested in robotics and intelligent systems.</p><div class="about-pills"><span class="pill">Machine Learning</span><span class="pill">Deep Learning</span><span class="pill">Robotics</span></div></div></div>
+      </div>
+    </section>
+
+    <section id="contact" class="container contact reveal"><div class="contact-box"><div class="eyebrow">05 / Let's connect</div><h2>Always curious.<br>Always building.</h2><p>Thanks for exploring my projects. You can find the source repositories and new experiments on GitHub.</p><a class="btn btn-primary" href="https://github.com/shadifazeli" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a></div></section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year">2026</span> Shadi Fazeli · KOREATECH</span><div class="footer-links"><a href="#top">Back to top ↑</a><a href="https://github.com/shadifazeli" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#case-study">Project documentation</a></div></div></footer>
+  <button class="top-button" id="back-top" type="button" aria-label="Back to top">↑</button>
+  <script>
+    (() => {
+      const menu = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+      const progress = document.getElementById('progress');
+      const topBtn = document.getElementById('back-top');
+      menu.addEventListener('click', () => {
+        const opened = navLinks.classList.toggle('open');
+        menu.setAttribute('aria-expanded', String(opened));
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+      }));
+      const updateScroll = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.width = (max > 0 ? Math.max(0,scrollY/max)*100 : 0) + '%';
+        topBtn.classList.toggle('visible',scrollY > 450);
+      };
+      addEventListener('scroll', updateScroll, {passive:true}); updateScroll();
+      topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+      const tabs = Array.from(document.querySelectorAll('.tech-tab'));
+      function activateTab(tab) {
+        tabs.forEach(t => {
+          const isActive = t === tab;
+          t.setAttribute('aria-selected',String(isActive));
+          t.tabIndex = isActive ? 0 : -1;
+          document.getElementById('panel-'+t.dataset.tab).hidden = !isActive;
+        });
+      }
+      tabs.forEach((t,i) => {
+        t.addEventListener('click',()=>activateTab(t));
+        t.addEventListener('keydown',evt=> {
+          const step = evt.key==='ArrowRight'?1:evt.key==='ArrowLeft'?-1:0;
+          if(step){evt.preventDefault();const next=tabs[(i+step+tabs.length)%tabs.length];activateTab(next);next.focus();}
+        });
+      });
+      document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+        const value = document.getElementById(btn.dataset.copy).textContent;
+        try {await navigator.clipboard.writeText(value);const previous=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=previous,1800);}catch(e){btn.textContent='Select text to copy';}
+      }));
+      if('IntersectionObserver' in window) {
+        const observer=new IntersectionObserver(entries=> entries.forEach(entry=>{
+          if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target);}
+        }),{threshold:.09,rootMargin:'0px 0px -15px 0px'});
+        document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+      } else { document.querySelectorAll('.reveal').forEach(el=>el.classList.add('seen')); }
+
+      // Accessible browser-only game demo, separate from the original Python project.
+      const moves = ['rock','paper','scissors'];
+      const emoji = {rock:'✊',paper:'✋',scissors:'✌️'};
+      const winsOver = {rock:'scissors',paper:'rock',scissors:'paper'};
+      const score = {win:0,loss:0,draw:0};
+      const userChoice = document.getElementById('user-choice');
+      const botChoice = document.getElementById('bot-choice');
+      const outcome = document.getElementById('rps-outcome');
+      const record = document.getElementById('rps-record');
+      const refreshScore = () => record.textContent = window.siteLanguage === 'ko' ? `${score.win}승 · ${score.loss}패 · ${score.draw}무` : `${score.win} W · ${score.loss} L · ${score.draw} D`;
+      document.querySelectorAll('[data-rps]').forEach(button => button.addEventListener('click', () => {
+        const choice = button.dataset.rps;
+        const random = moves[Math.floor(Math.random()*3)];
+        const result = choice===random?'draw':winsOver[choice]===random?'win':'loss';
+        score[result]++;
+        userChoice.textContent = emoji[choice];
+        botChoice.textContent = emoji[random];
+        outcome.textContent = window.localizeGameOutcome({result,choice,random});
+        outcome.className = 'rps-outcome is-' + result;
+        refreshScore();
+      }));
+      document.getElementById('rps-reset').addEventListener('click',()=>{
+        score.win=0;score.loss=0;score.draw=0;
+        userChoice.textContent='?';botChoice.textContent='?';
+        outcome.textContent=window.localizeGameReset();outcome.className='rps-outcome';
+        refreshScore();
+      });
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+    })();
+  </script>
+
+  <script>
+    (() => {
+      'use strict';
+      const dictionary = {"Skip to content":{"en":"Skip to content","ko":"본문으로 바로 가기"},"☰ Menu":{"en":"☰ Menu","ko":"☰ 메뉴"},"About":{"en":"About","ko":"소개"},"Skills":{"en":"Skills","ko":"기술 역량"},"Projects":{"en":"Projects","ko":"프로젝트"},"Case study · 프로젝트":{"en":"Case study · 프로젝트","ko":"프로젝트 상세"},"Languages":{"en":"Languages","ko":"구사 언어"},"Computer Science · KOREATECH · South Korea":{"en":"Computer Science · KOREATECH · South Korea","ko":"컴퓨터공학 · 한국기술교육대학교 · 대한민국"},"Hi, I'm":{"en":"Hi, I'm","ko":"안녕하세요,"},"Computer Science & Engineering student at":{"en":"Computer Science & Engineering student at","ko":"저는"},". Proficient in":{"en":". Proficient in","ko":"에서 컴퓨터공학을 공부하고 있습니다. "},", currently exploring":{"en":", currently exploring","ko":"에 능숙하며, 현재 "},", and passionate about":{"en":", and passionate about","ko":"을 배우고 있습니다. 특히 "},"Building software, studying AI, and exploring the future of robotics.":{"en":"Building software, studying AI, and exploring the future of robotics.","ko":"소프트웨어를 개발하고, 인공지능을 배우며, 로보틱스의 미래를 탐구합니다."},"Explore my projects":{"en":"Explore my projects","ko":"프로젝트 둘러보기"},"University case study ↓":{"en":"University case study ↓","ko":"대학 팀 프로젝트 보기 ↓"},"Selected projects":{"en":"Selected projects","ko":"주요 프로젝트"},"Morning Bot · Team":{"en":"Morning Bot · Team","ko":"모닝 브리핑 봇 · 7조"},"Computer Science & Engineering":{"en":"Computer Science & Engineering","ko":"컴퓨터공학"},"Building toward intelligent robotics":{"en":"Building toward intelligent robotics","ko":"지능형 로보틱스를 향해 성장하는 중"},"South Korea":{"en":"South Korea","ko":"대한민국"},"01010011 / ALWAYS CURIOUS":{"en":"01010011 / ALWAYS CURIOUS","ko":"01010011 / 언제나 호기심 가득"},"What I'm working with":{"en":"What I'm working with","ko":"관심 기술 분야"},"01 / Who I am":{"en":"01 / Who I am","ko":"01 / 자기소개"},"A little about me.":{"en":"A little about me.","ko":"안녕하세요, 샤디입니다."},"My university journey, the things I am learning, and the perspectives I bring to collaborative projects.":{"en":"My university journey, the things I am learning, and the perspectives I bring to collaborative projects.","ko":"대학에서의 학습 경험과 프로젝트 협업을 통해 어떤 개발자로 성장하고 있는지 소개합니다."},"I believe good projects start with":{"en":"I believe good projects start with","ko":"좋은 프로젝트는"},"curiosity":{"en":"curiosity","ko":"호기심"},"— and get better through debugging, teamwork, and practice.":{"en":"— and get better through debugging, teamwork, and practice.","ko":"에서 시작하고, 디버깅과 협업, 실습을 통해 더 좋아진다고 믿습니다."},"I study Computer Science & Engineering at the Korea University of Technology and Education (KOREATECH). I am proficient in Python, C# and C. I am currently learning machine learning and deep learning, with a particular interest in robotics and intelligent systems.":{"en":"I study Computer Science & Engineering at the Korea University of Technology and Education (KOREATECH). I am proficient in Python, C# and C. I am currently learning machine learning and deep learning, with a particular interest in robotics and intelligent systems.","ko":"저는 한국기술교육대학교(KOREATECH)에서 컴퓨터공학을 공부하고 있습니다. Python, C#, C를 활용할 수 있으며 현재 머신러닝과 딥러닝을 학습 중입니다. 특히 로보틱스와 지능형 시스템에 관심이 많습니다."},"In our Creative Engineering Design project, I worked on a Python weather-data module, investigated an API timeout, and tested a retry strategy. That experience taught me to care about reliability, not just successful output.":{"en":"In our Creative Engineering Design project, I worked on a Python weather-data module, investigated an API timeout, and tested a retry strategy. That experience taught me to care about reliability, not just successful output.","ko":"창의적공학설계 팀 프로젝트에서 Python 날씨 데이터 수집 모듈을 담당했습니다. API 타임아웃 원인을 분석하고 재시도 로직을 테스트하면서 정상 동작뿐 아니라 안정성과 예외 처리의 중요성을 배웠습니다."},"Problem solving":{"en":"Problem solving","ko":"문제 해결"},"Collaboration":{"en":"Collaboration","ko":"협업"},"Continuous learning":{"en":"Continuous learning","ko":"꾸준한 학습"},"Quick profile":{"en":"Quick profile","ko":"기본 정보"},"Name":{"en":"Name","ko":"이름"},"University":{"en":"University","ko":"대학교"},"Major":{"en":"Major","ko":"전공"},"Location":{"en":"Location","ko":"거주 국가"},"Programming":{"en":"Programming","ko":"프로그래밍"},"Currently learning":{"en":"Currently learning","ko":"현재 학습 중"},"Interest":{"en":"Interest","ko":"관심 분야"},"Robotics & intelligent systems":{"en":"Robotics & intelligent systems","ko":"로보틱스 및 지능형 시스템"},"Education highlight":{"en":"Education highlight","ko":"학업 및 프로젝트"},"Creative Engineering Design (창의적공학설계) — Team 7, 2026":{"en":"Creative Engineering Design (창의적공학설계) — Team 7, 2026","ko":"창의적공학설계(AD) · 7조 · 2026"},"Computer science / Technical profile":{"en":"Computer science / Technical profile","ko":"컴퓨터공학 / 기술 역량"},"What I know.":{"en":"What I know.","ko":"제가 할 수 있는 것."},"What I'm learning.":{"en":"What I'm learning.","ko":"지금 배우는 것."},"A snapshot of my programming strengths, the AI topics I'm studying, and the field that motivates me.":{"en":"A snapshot of my programming strengths, the AI topics I'm studying, and the field that motivates me.","ko":"프로그래밍 역량, 학습 중인 인공지능 기술, 그리고 제가 관심을 두고 있는 분야를 소개합니다."},"01 / Programming languages":{"en":"01 / Programming languages","ko":"01 / 프로그래밍 언어"},"Proficient":{"en":"Proficient","ko":"활용 가능"},"Programming · APIs · automation":{"en":"Programming · APIs · automation","ko":"프로그래밍 · API · 자동화"},"Programming & application logic":{"en":"Programming & application logic","ko":"프로그래밍 및 애플리케이션 로직"},"Programming fundamentals & algorithms":{"en":"Programming fundamentals & algorithms","ko":"프로그래밍 기초 및 알고리즘"},"Programming skills · 프로그래밍 언어":{"en":"Programming skills · 프로그래밍 언어","ko":"프로그래밍 언어"},"02 / Currently learning":{"en":"02 / Currently learning","ko":"02 / 현재 학습 중"},"In progress":{"en":"In progress","ko":"학습 중"},"Studying how models learn patterns from data.":{"en":"Studying how models learn patterns from data.","ko":"데이터에서 패턴을 학습하는 모델의 원리를 공부하고 있습니다."},"Learning":{"en":"Learning","ko":"학습 중"},"Exploring neural networks and their applications.":{"en":"Exploring neural networks and their applications.","ko":"신경망과 응용 분야를 공부하고 있습니다."},"Robotics is where I want to go.":{"en":"Robotics is where I want to go.","ko":"로보틱스 분야로 성장하고 싶습니다."},"I'm especially interested in connecting software, AI, and robotics through future hands-on projects.":{"en":"I'm especially interested in connecting software, AI, and robotics through future hands-on projects.","ko":"앞으로 소프트웨어와 인공지능을 로봇 시스템에 연결하는 실습형 프로젝트를 해 보고 싶습니다."},"02 / Selected work":{"en":"02 / Selected work","ko":"02 / 프로젝트 모음"},"Things I’ve built.":{"en":"Things I’ve built.","ko":"제가 만든 프로젝트."},"From useful automations to simple games: a selection of projects, practice repositories and team collaborations.":{"en":"From useful automations to simple games: a selection of projects, practice repositories and team collaborations.","ko":"자동화 도구부터 간단한 게임까지, 개인 연습과 팀 협업 과정에서 진행한 프로젝트를 소개합니다."},"01 / Featured · University team project":{"en":"01 / Featured · University team project","ko":"01 / 대표 프로젝트 · 대학 팀 프로젝트"},"A morning briefing system combining weather, assignment deadlines, Gemini-powered Korean summaries and Discord delivery. I built the weather-data module and investigated API timeouts.":{"en":"A morning briefing system combining weather, assignment deadlines, Gemini-powered Korean summaries and Discord delivery. I built the weather-data module and investigated API timeouts.","ko":"날씨 정보, 과제 마감일, Gemini 기반 한국어 요약, Discord 전송을 결합한 아침 브리핑 시스템입니다. 저는 날씨 데이터 모듈을 개발하고 API 타임아웃 문제를 분석했습니다."},"See my contribution ↗":{"en":"See my contribution ↗","ko":"제가 맡은 부분 보기 ↗"},"weather.py · recorded test":{"en":"weather.py · recorded test","ko":"weather.py · 기록된 테스트"},"GOOD MORNING ☀":{"en":"GOOD MORNING ☀","ko":"좋은 아침 ☀"},"Seoul, KR":{"en":"Seoul, KR","ko":"서울, 대한민국"},"Moderate drizzle":{"en":"Moderate drizzle","ko":"보통 이슬비"},"Status: success":{"en":"Status: success","ko":"상태: 성공"},"Past test output · not live weather":{"en":"Past test output · not live weather","ko":"과거 테스트 출력 · 실시간 날씨가 아님"},"Weather Report / Python":{"en":"Weather Report / Python","ko":"날씨 리포트 / Python"},"A personal GitHub repository related to weather reporting with Python. Explore the repository to see its files and current implementation.":{"en":"A personal GitHub repository related to weather reporting with Python. Explore the repository to see its files and current implementation.","ko":"Python을 활용한 날씨 리포트 관련 개인 GitHub 저장소입니다. 현재 구현된 파일과 코드는 저장소에서 확인할 수 있습니다."},"Practice":{"en":"Practice","ko":"학습"},"View repository ↗":{"en":"View repository ↗","ko":"저장소 보기 ↗"},"Prime Number / Python":{"en":"Prime Number / Python","ko":"소수 판별 / Python"},"An early programming-practice repository focused on prime numbers and foundational Python problem-solving.":{"en":"An early programming-practice repository focused on prime numbers and foundational Python problem-solving.","ko":"소수 및 Python의 기초적인 문제 해결을 연습하는 초기 프로그래밍 저장소입니다."},"Logic":{"en":"Logic","ko":"알고리즘 기초"},"Rock · Paper · Scissors":{"en":"Rock · Paper · Scissors","ko":"가위바위보"},"My contribution to a collaborative Python mini-game hub: implementing the Rock–Paper–Scissors game, practicing game rules, tests, and GitHub Pull Requests.":{"en":"My contribution to a collaborative Python mini-game hub: implementing the Rock–Paper–Scissors game, practicing game rules, tests, and GitHub Pull Requests.","ko":"Python 미니게임 허브 팀 프로젝트에서 가위바위보 게임의 규칙과 동작을 구현하고 테스트 및 GitHub Pull Request 협업을 경험했습니다."},"Game logic":{"en":"Game logic","ko":"게임 로직"},"Team project":{"en":"Team project","ko":"팀 프로젝트"},"Open team repository ↗":{"en":"Open team repository ↗","ko":"팀 저장소 보기 ↗"},"My role: Rock–Paper–Scissors · GitHub Mini Game Hub":{"en":"My role: Rock–Paper–Scissors · GitHub Mini Game Hub","ko":"제 담당: 가위바위보 · GitHub 미니게임 허브"},"An interactive little extra":{"en":"An interactive little extra","ko":"직접 해 보는 작은 게임"},"Rock. Paper. Scissors.":{"en":"Rock. Paper. Scissors.","ko":"가위. 바위. 보."},"Your move.":{"en":"Your move.","ko":"당신의 선택은?"},"Want to try a round? Choose a move and play against the browser. This is a small portfolio demo inspired by the classic game rules,":{"en":"Want to try a round? Choose a move and play against the browser. This is a small portfolio demo inspired by the classic game rules,","ko":"가위바위보를 한 판 해 보세요! 아래 버튼을 눌러 브라우저와 대결할 수 있습니다. 이 작은 게임은 기본 규칙을 활용한 포트폴리오 데모이며, "},"not the original Python team-project code":{"en":"not the original Python team-project code","ko":"팀 프로젝트의 원본 Python 코드와는 별개입니다"},"View original Python team project ↗":{"en":"View original Python team project ↗","ko":"Python 팀 프로젝트 저장소 보기 ↗"},"PLAYER":{"en":"PLAYER","ko":"플레이어"},"COMPUTER":{"en":"COMPUTER","ko":"컴퓨터"},"YOU":{"en":"YOU","ko":"나"},"BOT":{"en":"BOT","ko":"봇"},"Choose your move to begin":{"en":"Choose your move to begin","ko":"가위바위보 중 하나를 선택하세요"},"Rock":{"en":"Rock","ko":"바위"},"Paper":{"en":"Paper","ko":"보"},"Scissors":{"en":"Scissors","ko":"가위"},"↻ Reset score":{"en":"↻ Reset score","ko":"↻ 점수 초기화"},"03 / Academic project documentation":{"en":"03 / Academic project documentation","ko":"03 / 대학 프로젝트 상세 기록"},"Behind the":{"en":"Behind the","ko":"모닝 브리핑 봇"},"Morning Briefing Bot.":{"en":"Morning Briefing Bot.","ko":"프로젝트 뒷이야기."},"창의적공학설계(AD) 7조 · 개인 프로젝트 소개":{"en":"Creative Engineering Design (AD) · Team 7 · Individual project overview","ko":"창의적공학설계(AD) 7조 · 개인 프로젝트 소개"},"팀 프로젝트의 전체 구조와 제 담당인 날씨 데이터 수집, 문제 해결, 테스트 과정을 정리했습니다.":{"en":"An overview of the team project architecture, my work on weather-data collection, troubleshooting, and testing.","ko":"팀 프로젝트의 전체 구조와 제 담당인 날씨 데이터 수집, 문제 해결, 테스트 과정을 정리했습니다."},"Team 07":{"en":"Team 07","ko":"7조"},"Architecture / 시스템 구성":{"en":"Architecture / 시스템 구성","ko":"시스템 구성 / Architecture"},"예약 실행":{"en":"Scheduled execution","ko":"예약 실행"},"메인 프로그램":{"en":"Main application","ko":"메인 프로그램"},"My module: Open-Meteo":{"en":"My module: Open-Meteo","ko":"제가 맡은 모듈: Open-Meteo"},"D-day 계산":{"en":"D-day calculation","ko":"D-day 계산"},"브리핑 생성·전송":{"en":"Generate and deliver the briefing","ko":"브리핑 생성·전송"},"My responsibility:":{"en":"My responsibility:","ko":"제 담당 업무:"},"날씨 API 요청, JSON 처리, WMO 코드 변환, Timeout 재시도 및 Mock 테스트. D-day, Gemini, Discord, GitHub Actions는 팀 전체의 통합 기능입니다.":{"en":"My responsibilities: weather API requests, JSON processing, WMO weather-code conversion, one retry after a timeout, and mock tests. D-day, Gemini, Discord, and GitHub Actions were integrated as a team.","ko":"날씨 API 요청, JSON 처리, WMO 코드 변환, Timeout 재시도 및 Mock 테스트. D-day, Gemini, Discord, GitHub Actions는 팀 전체의 통합 기능입니다."},"프로젝트 소개 / Overview":{"en":"Project overview","ko":"프로젝트 소개 / Overview"},"하루를 시작하는 하나의 메시지.":{"en":"One message to start the day.","ko":"하루를 시작하는 하나의 메시지."},"대학생이 아침마다 날씨와 과제·시험 마감일을 여러 앱에서 따로 확인해야 하는 불편함을 줄이기 위해 기획했습니다. Open-Meteo에서 날씨를 조회하고, 일정의 D-day를 계산한 뒤 Gemini API가 자연스러운 한국어 브리핑을 생성하고 Discord로 전송하는 구조입니다. GitHub Actions를 통한 오전 7시(KST) 예약 실행을 목표로 했습니다.":{"en":"We designed this tool to reduce the need for students to check separate apps for weather and assignment or exam deadlines every morning. It requests weather data through Open-Meteo, calculates D-days, uses Gemini to prepare a natural Korean-language briefing, and sends it through Discord. The plan aimed for scheduled execution at 7 a.m. KST using GitHub Actions.","ko":"대학생이 아침마다 날씨와 과제·시험 마감일을 여러 앱에서 따로 확인해야 하는 불편함을 줄이기 위해 기획했습니다. Open-Meteo에서 날씨를 조회하고, 일정의 D-day를 계산한 뒤 Gemini API가 자연스러운 한국어 브리핑을 생성하고 Discord로 전송하는 구조입니다. GitHub Actions를 통한 오전 7시(KST) 예약 실행을 목표로 했습니다."},"01 / MY WORK":{"en":"01 / MY WORK","ko":"01 / 개인 담당"},"날씨 정보":{"en":"Weather information","ko":"날씨 정보"},"Open-Meteo API에서 현재 기온과 WMO 날씨 코드 조회":{"en":"Retrieve current temperature and WMO weather codes from the Open-Meteo API.","ko":"Open-Meteo API에서 현재 기온과 WMO 날씨 코드 조회"},"02 / TEAM":{"en":"02 / TEAM","ko":"02 / 팀 공동"},"일정 D-day":{"en":"Assignment D-days","ko":"일정 D-day"},"deadlines.json 기준 과제·시험 마감일까지 남은 일수 계산":{"en":"Calculate days remaining until assignment and exam deadlines from deadlines.json.","ko":"deadlines.json 기준 과제·시험 마감일까지 남은 일수 계산"},"03 / TEAM":{"en":"03 / TEAM","ko":"03 / 팀 공동"},"AI 메시지":{"en":"AI briefing","ko":"AI 메시지"},"Gemini API를 사용해 한국어 아침 브리핑 문장 생성":{"en":"Generate Korean-language morning-briefing text with the Gemini API.","ko":"Gemini API를 사용해 한국어 아침 브리핑 문장 생성"},"04 / TEAM":{"en":"04 / TEAM","ko":"04 / 팀 공동"},"자동 전송":{"en":"Automated delivery","ko":"자동 전송"},"Discord Webhook 및 GitHub Actions 예약 실행 구성":{"en":"Configure Discord Webhook delivery and scheduled GitHub Actions runs.","ko":"Discord Webhook 및 GitHub Actions 예약 실행 구성"},"프로그램 실행 방법 / How to run":{"en":"How to run the program","ko":"프로그램 실행 방법 / How to run"},"프로그램을 실행하는 방법.":{"en":"Running the program","ko":"프로그램을 실행하는 방법."},"전체 프로그램은 팀 원본 저장소에서 실행합니다. 다음 안내는 Windows PowerShell / VS Code 기준입니다. 의존성 이름과 환경 변수의 정확한 설정은 팀 저장소의 최신 파일을 우선 확인해야 합니다.":{"en":"Run the complete program from the original team repository. These instructions refer to Windows PowerShell and VS Code. Verify exact dependencies and environment-variable names against the latest files in the team repository.","ko":"전체 프로그램은 팀 원본 저장소에서 실행합니다. 다음 안내는 Windows PowerShell / VS Code 기준입니다. 의존성 이름과 환경 변수의 정확한 설정은 팀 저장소의 최신 파일을 우선 확인해야 합니다."},"저장소 복제":{"en":"Clone the repository","ko":"저장소 복제"},"팀 원본 Repository를 clone합니다.":{"en":"Clone the original team repository.","ko":"팀 원본 Repository를 clone합니다."},"가상환경 생성":{"en":"Create a virtual environment","ko":"가상환경 생성"},"Python 3 및 pip가 설치된 상태에서 .venv를 만듭니다.":{"en":"Install Python 3 and pip, then create a .venv environment.","ko":"Python 3 및 pip가 설치된 상태에서 .venv를 만듭니다."},"라이브러리 설치":{"en":"Install dependencies","ko":"라이브러리 설치"},"requirements.txt가 있다면 해당 파일을 기준으로 설치합니다.":{"en":"Use requirements.txt if it exists in the repository.","ko":"requirements.txt가 있다면 해당 파일을 기준으로 설치합니다."},"환경 설정":{"en":"Configure environment","ko":"환경 설정"},".env.example이 제공되면 로컬 .env로 복사하고 인증 정보를 설정합니다.":{"en":"If .env.example is provided, copy it to a local .env file and configure credentials.","ko":".env.example이 제공되면 로컬 .env로 복사하고 인증 정보를 설정합니다."},"프로그램 실행":{"en":"Run the program","ko":"프로그램 실행"},"날씨 모듈을 확인한 후 메인 프로그램을 실행합니다.":{"en":"Check the weather module before running the main application.","ko":"날씨 모듈을 확인한 후 메인 프로그램을 실행합니다."},"PowerShell / example":{"en":"PowerShell / example","ko":"PowerShell / 명령 예시"},"Copy commands":{"en":"Copy commands","ko":"명령어 복사"},"보안: 실제 API 키, Discord Webhook URL, .env 파일을 공개 GitHub에 올리지 않습니다. Open-Meteo 날씨 조회 자체에는 별도 API 키가 필요하지 않습니다.":{"en":"Security: never commit real API keys, Discord Webhook URLs, or your .env file to public GitHub. Open-Meteo weather requests do not require a separate API key.","ko":"보안: 실제 API 키, Discord Webhook URL, .env 파일을 공개 GitHub에 올리지 않습니다. Open-Meteo 날씨 조회 자체에는 별도 API 키가 필요하지 않습니다."},"개인 담당 역할 / My contribution":{"en":"My contribution","ko":"개인 담당 역할 / My contribution"},"weather.py: 데이터를 가져오고,":{"en":"weather.py: fetching data","ko":"weather.py: 데이터를 가져오고,"},"실패에도 대비하기.":{"en":"and handling failures.","ko":"실패에도 대비하기."},"저는 Python의 requests 라이브러리로 Open-Meteo API를 호출하고 JSON 응답에서 temperature_2m과 weather_code를 추출했습니다. 숫자로 제공되는 날씨 코드를 사람이 이해할 수 있는 설명으로 변환했으며, 결과를 다른 모듈이 이용할 수 있도록 Dictionary 형식으로 반환하도록 구성했습니다. 특히 실제 발생한 Read Timeout을 한 번의 재시도로 처리하는 과정에 집중했습니다.":{"en":"I used Python requests to call Open-Meteo, extract temperature_2m and weather_code from the JSON response, convert numeric weather codes into readable descriptions, and return a dictionary other modules could use. I especially focused on dealing with a real Read Timeout using one retry.","ko":"저는 Python의 requests 라이브러리로 Open-Meteo API를 호출하고 JSON 응답에서 temperature_2m과 weather_code를 추출했습니다. 숫자로 제공되는 날씨 코드를 사람이 이해할 수 있는 설명으로 변환했으며, 결과를 다른 모듈이 이용할 수 있도록 Dictionary 형식으로 반환하도록 구성했습니다. 특히 실제 발생한 Read Timeout을 한 번의 재시도로 처리하는 과정에 집중했습니다."},"weather.py · API + JSON (simplified illustration)":{"en":"weather.py · API + JSON (simplified illustration)","ko":"weather.py · API + JSON (설명용 축약 예시)"},"Copy code":{"en":"Copy code","ko":"코드 복사"},"weather.py · WMO mapping (simplified illustration)":{"en":"weather.py · WMO mapping (simplified illustration)","ko":"weather.py · WMO 매핑 (설명용 축약 예시)"},"weather.py · Timeout retry (function excerpt, illustrative)":{"en":"weather.py · Timeout retry (function excerpt, illustrative)","ko":"weather.py · Timeout 재시도 (설명용 축약 예시)"},"위 코드들은":{"en":"The code snippets above are","ko":"위 코드들은"},"원리 설명을 위한 축약 예시":{"en":"short illustrations of the logic","ko":"원리 설명을 위한 축약 예시"},"입니다. 최종 weather.py 전체 소스가 아니며, 실행하려면 실제 팀 저장소의 파일을 사용해야 합니다. 초기 서울 테스트 기준 예시로 작성했습니다.":{"en":"rather than the complete final weather.py source file. Use the actual team repository for execution. These examples describe the initial testing configuration for Seoul.","ko":"입니다. 최종 weather.py 전체 소스가 아니며, 실행하려면 실제 팀 저장소의 파일을 사용해야 합니다. 초기 서울 테스트 기준 예시로 작성했습니다."},"실제 팀 통합 중":{"en":"During team integration, a","ko":"실제 팀 통합 중"},"문제가 발생했습니다. 첫 Timeout 시 같은 요청을 한 번 더 수행하고, 다시 실패하거나 다른 요청 오류가 발생하면 status: error를 반환하는 흐름을 검토했습니다. 모든 오류에서 자동 재시도하는 로직이라는 의미는 아닙니다.":{"en":"occurred. We investigated a flow that retries the same request once after the first timeout and returns status: error if it fails again or another request error occurs. This does not mean every error triggers a retry.","ko":"문제가 발생했습니다. 첫 Timeout 시 같은 요청을 한 번 더 수행하고, 다시 실패하거나 다른 요청 오류가 발생하면 status: error를 반환하는 흐름을 검토했습니다. 모든 오류에서 자동 재시도하는 로직이라는 의미는 아닙니다."},"테스트 / Testing":{"en":"Testing","ko":"테스트 / Testing"},"성공만큼 중요한 것은":{"en":"Testing failures matters","ko":"성공만큼 중요한 것은"},"실패를 검증하는 일.":{"en":"as much as testing success.","ko":"실패를 검증하는 일."},"기본 날씨 조회 결과와 Timeout 뒤 재시도 성공을 확인했습니다. Mock 테스트에서는 첫 요청에서 Timeout을 발생시키고 두 번째 요청이 성공하도록 구성해 요청 횟수 및 반환 상태를 확인했습니다.":{"en":"I checked a basic successful weather request and the retry path after a timeout. In a mock test, the first request timed out and the second succeeded; I checked both the number of requests and the returned status.","ko":"기본 날씨 조회 결과와 Timeout 뒤 재시도 성공을 확인했습니다. Mock 테스트에서는 첫 요청에서 Timeout을 발생시키고 두 번째 요청이 성공하도록 구성해 요청 횟수 및 반환 상태를 확인했습니다."},"Recorded weather output":{"en":"Recorded weather output","ko":"기록된 날씨 출력"},"Weather module · 정상 응답":{"en":"Weather module · successful response","ko":"Weather module · 정상 응답"},"최종 발표 자료 4쪽에 기록된 당시 실행 결과입니다. 실시간 날씨가 아닙니다.":{"en":"This is a recorded result shown on slide 4 of the final presentation, not real-time weather.","ko":"최종 발표 자료 4쪽에 기록된 당시 실행 결과입니다. 실시간 날씨가 아닙니다."},"Mock test · unittest.mock":{"en":"Mock test · unittest.mock","ko":"모의 테스트 · unittest.mock"},"첫 요청 Timeout, 두 번째 요청 성공을 모의 테스트로 확인한 기록입니다.":{"en":"The mock-test record shows a first-request timeout followed by a successful second request.","ko":"첫 요청 Timeout, 두 번째 요청 성공을 모의 테스트로 확인한 기록입니다."},"첫 요청 성공, 연속 Timeout, 손상된 JSON, 누락된 필수 키 등 모든 예외 상황이 검증된 것은 아닙니다. 팀 전체의 Gemini / Discord 통합 결과와 개인 날씨 모듈 테스트는 구분하여 기술했습니다.":{"en":"The first-request success, two consecutive timeouts, malformed JSON, and missing required fields were not all tested. Team Gemini/Discord integration results are distinguished from my own weather-module tests.","ko":"첫 요청 성공, 연속 Timeout, 손상된 JSON, 누락된 필수 키 등 모든 예외 상황이 검증된 것은 아닙니다. 팀 전체의 Gemini / Discord 통합 결과와 개인 날씨 모듈 테스트는 구분하여 기술했습니다."},"느낀 점 및 향후 수정 / Reflection":{"en":"Reflection & future improvements","ko":"느낀 점 및 향후 수정 / Reflection"},"이번 프로젝트에서 배운 것.":{"en":"What this project taught me.","ko":"이번 프로젝트에서 배운 것."},"배운 점 · What I learned":{"en":"Lessons learned","ko":"배운 점 · What I learned"},"처음으로 여러 사람이 함께 만드는 프로그램에서 실제 외부 API를 담당하게 되었을 때, 온도만 가져오면 충분할 거라고 생각했습니다. 그러나 JSON 구조를 확인하고 WMO 코드를 설명으로 바꾸며, 다른 팀원의 모듈이 사용할 수 있도록 반환값을 설계하는 과정에서 생각보다 많은 것을 배웠습니다.":{"en":"When I first took responsibility for an external API in a team-built program, I thought simply retrieving the temperature would be enough. Working with the JSON structure, translating WMO codes into descriptions, and designing a return value that my teammates could use taught me far more than I expected.","ko":"처음으로 여러 사람이 함께 만드는 프로그램에서 실제 외부 API를 담당하게 되었을 때, 온도만 가져오면 충분할 거라고 생각했습니다. 그러나 JSON 구조를 확인하고 WMO 코드를 설명으로 바꾸며, 다른 팀원의 모듈이 사용할 수 있도록 반환값을 설계하는 과정에서 생각보다 많은 것을 배웠습니다."},"가장 기억에 남는 순간은":{"en":"The most memorable moment was encountering a","ko":"가장 기억에 남는 순간은"},"오류를 마주했을 때입니다. 단순히 코드를 다시 실행하는 대신 원인을 살펴보고 한 번 재시도하는 방식을 적용했습니다. 이후":{"en":"error. Rather than simply restarting the code, I investigated its cause and applied a single retry. I then used","ko":"오류를 마주했을 때입니다. 단순히 코드를 다시 실행하는 대신 원인을 살펴보고 한 번 재시도하는 방식을 적용했습니다. 이후"},"을 사용해 첫 요청 실패·두 번째 요청 성공을 확인하면서 ‘작동하는 코드’와 ‘검증한 코드’의 차이를 느꼈습니다. Branch와 Pull Request로 수정 내용을 공유하며 협업의 중요성도 배웠습니다.":{"en":"to simulate a failed first request and successful second request. This helped me understand the difference between code that happens to work and code whose behavior has been tested. Sharing the fix through branches and pull requests also taught me the value of teamwork.","ko":"을 사용해 첫 요청 실패·두 번째 요청 성공을 확인하면서 ‘작동하는 코드’와 ‘검증한 코드’의 차이를 느꼈습니다. Branch와 Pull Request로 수정 내용을 공유하며 협업의 중요성도 배웠습니다."},"ChatGPT는 개념 학습, 오류 원인 파악, 코드 리뷰 및 테스트 방법을 이해하는 보조 도구로 활용했으며 실제 동작과 결과를 별도로 확인했습니다.":{"en":"I used ChatGPT as a supporting tool to learn concepts, understand errors, review code, and explore testing methods, while independently checking actual behavior and results.","ko":"ChatGPT는 개념 학습, 오류 원인 파악, 코드 리뷰 및 테스트 방법을 이해하는 보조 도구로 활용했으며 실제 동작과 결과를 별도로 확인했습니다."},"개선 계획 · Next steps":{"en":"Future improvements","ko":"개선 계획 · Next steps"},"오류 유형과 재시도 횟수를 남기는 구조적 Logging":{"en":"Structured logs for error types and retry counts","ko":"오류 유형과 재시도 횟수를 남기는 구조적 Logging"},"Timeout 이외의 장애에 대한 적절한 Retry 정책":{"en":"A refined retry policy for failures beyond timeouts","ko":"Timeout 이외의 장애에 대한 적절한 Retry 정책"},"연속 실패·HTTP 오류·JSON 키 누락 테스트 확대":{"en":"More tests for repeated failures, HTTP errors, and missing JSON keys","ko":"연속 실패·HTTP 오류·JSON 키 누락 테스트 확대"},"지역 좌표 및 환경 변수 유효성 검사 개선":{"en":"Stronger validation of region coordinates and environment variables","ko":"지역 좌표 및 환경 변수 유효성 검사 개선"},"날씨 조회 실패 상태를 사용자에게 더 명확히 전달":{"en":"Clearer communication to users when weather retrieval fails","ko":"날씨 조회 실패 상태를 사용자에게 더 명확히 전달"},"설치 및 디버깅 문서 보완":{"en":"Better installation and debugging documentation","ko":"설치 및 디버깅 문서 보완"},"※ 개선 계획이며 이미 구현 완료된 기능이 아닙니다.":{"en":"These are proposed future improvements, not already implemented features.","ko":"※ 개선 계획이며 이미 구현 완료된 기능이 아닙니다."},"소스 코드 및 참고 / Sources":{"en":"Source code & references","ko":"소스 코드 및 참고 / Sources"},"Explore the code.":{"en":"Explore the code.","ko":"소스 코드 살펴보기."},"Personal README ↗":{"en":"Personal README ↗","ko":"개인 README ↗"},"Team repository ↗":{"en":"Team repository ↗","ko":"팀 저장소 ↗"},"Open-Meteo docs ↗":{"en":"Open-Meteo docs ↗","ko":"Open-Meteo 문서 ↗"},"이 페이지는 개인 README와 팀 계획서·최종 발표 자료에 정리된 내용을 기반으로 제작한 정적 프로젝트 소개 사이트입니다. 실제 전체 코드와 최신 실행 설정은 팀 원본 저장소를 기준으로 확인해 주세요.":{"en":"This static project presentation was created from my personal README and the team plan and final presentation. Please consult the team’s original repository for the complete code and latest execution setup.","ko":"이 페이지는 개인 README와 팀 계획서·최종 발표 자료에 정리된 내용을 기반으로 제작한 정적 프로젝트 소개 사이트입니다. 실제 전체 코드와 최신 실행 설정은 팀 원본 저장소를 기준으로 확인해 주세요."},"04 / Communication":{"en":"04 / Communication","ko":"04 / 언어 역량"},"Languages connect us.":{"en":"Languages connect us.","ko":"언어로 더 넓게 연결됩니다."},"Working and studying across languages helps me learn from different people, perspectives, and technical resources.":{"en":"Working and studying across languages helps me learn from different people, perspectives, and technical resources.","ko":"여러 언어로 공부하고 소통하면서 다양한 사람과 기술 자료에서 배울 수 있습니다."},"Persian":{"en":"Persian","ko":"페르시아어"},"Native":{"en":"Native","ko":"모국어"},"Arabic":{"en":"Arabic","ko":"아랍어"},"Fluent":{"en":"Fluent","ko":"유창"},"English":{"en":"English","ko":"영어"},"Korean":{"en":"Korean","ko":"한국어"},"TOPIK Level 4":{"en":"TOPIK Level 4","ko":"TOPIK 4급"},"French":{"en":"French","ko":"프랑스어"},"Beginner":{"en":"Beginner","ko":"초급"},"Development toolkit · 사용 기술":{"en":"Development toolkit · 사용 기술","ko":"개발 도구 및 사용 기술"},"Tools I have used in projects":{"en":"Tools I have used in projects","ko":"프로젝트에서 사용한 도구"},"Learning & curiosity":{"en":"Learning & curiosity","ko":"배움과 호기심"},"Where I'm growing next":{"en":"Where I'm growing next","ko":"앞으로 성장하고 싶은 분야"},"I am learning machine learning and deep learning, and I am particularly interested in robotics and intelligent systems.":{"en":"I am learning machine learning and deep learning, and I am particularly interested in robotics and intelligent systems.","ko":"저는 머신러닝과 딥러닝을 공부하고 있으며, 특히 로보틱스와 지능형 시스템에 관심이 있습니다."},"05 / Let's connect":{"en":"05 / Let's connect","ko":"05 / 연락하기"},"Always curious.":{"en":"Always curious.","ko":"언제나 궁금해하고,"},"Always building.":{"en":"Always building.","ko":"계속 만들어 갑니다."},"Thanks for exploring my projects. You can find the source repositories and new experiments on GitHub.":{"en":"Thanks for exploring my projects. You can find the source repositories and new experiments on GitHub.","ko":"프로젝트를 살펴봐 주셔서 감사합니다. GitHub에서 소스 코드와 새로운 실험을 확인할 수 있습니다."},"Visit my GitHub ↗":{"en":"Visit my GitHub ↗","ko":"GitHub 방문하기 ↗"},"Back to top ↑":{"en":"Back to top ↑","ko":"맨 위로 ↑"},"Project documentation":{"en":"Project documentation","ko":"프로젝트 문서"}};
+      const translatable = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest('script,style,pre,code,svg') || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const source = node.nodeValue.trim();
+        if (!Object.prototype.hasOwnProperty.call(dictionary, source)) continue;
+        const leading = node.nodeValue.match(/^\s*/)[0];
+        const trailing = node.nodeValue.match(/\s*$/)[0];
+        translatable.push({node, leading, trailing, variants:dictionary[source]});
+      }
+      const buttons = [...document.querySelectorAll('[data-site-lang]')];
+      const desc = document.querySelector('meta[name="description"]');
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      const study = document.querySelector('#case-study');
+      const switcher = document.querySelector('.lang-switch');
+      const outcomes = document.getElementById('rps-outcome');
+      const gameRecord = document.getElementById('rps-record');
+      let language = 'en';
+      window.siteLanguage = 'en';
+      let lastGame = null;
+      const moveKo = {rock:'바위',paper:'보',scissors:'가위'};
+      const headingMeta = {
+        en:{title:'Shadi Fazeli | Developer Portfolio',description:'Shadi Fazeli — Computer Science & Engineering student at KOREATECH. Python, C#, C, machine learning, deep learning and robotics. Projects and academic case study.'},
+        ko:{title:'파젤리 샤디 | 개발자 포트폴리오',description:'한국기술교육대학교 컴퓨터공학 학생 파젤리 샤디의 포트폴리오입니다. Python, C#, C, AI 학습, 로보틱스 관심 분야와 모닝 브리핑 봇 팀 프로젝트를 소개합니다.'}
+      };
+      const formatOutcome = (g) => {
+        const message = language === 'ko'
+          ? {draw:'무승부! 다시 도전해 보세요.',win:'승리했습니다! ✨',loss:'컴퓨터가 이겼어요. 다시 해 볼까요?'}[g.result]
+          : {draw:'It’s a draw — play again!',win:'You win! Nice move ✨',loss:'Computer wins — another round?'}[g.result];
+        const vs = language === 'ko' ? `${moveKo[g.choice]} vs ${moveKo[g.random]}` : `${g.choice} vs ${g.random}`;
+        return `${message} (${vs})`;
+      };
+      window.localizeGameOutcome = (g) => {lastGame=g;return formatOutcome(g);};
+      window.localizeGameReset = () => {lastGame=null;return language === 'ko'?'가위바위보 중 하나를 선택하세요':'Choose your move to begin';};
+      function applyLanguage(next) {
+        language = next === 'ko' ? 'ko' : 'en';
+        window.siteLanguage = language;
+        for (const item of translatable) item.node.nodeValue = item.leading + item.variants[language] + item.trailing;
+        buttons.forEach(btn => {
+          const selected=btn.dataset.siteLang===language;
+          btn.classList.toggle('is-active',selected);
+          btn.setAttribute('aria-pressed',String(selected));
+        });
+        document.documentElement.lang = language;
+        if (study) study.lang = language;
+        if (switcher) switcher.setAttribute('aria-label',language==='ko'?'사이트 표시 언어':'Website language');
+        document.title=headingMeta[language].title;
+        if (desc) desc.content=headingMeta[language].description;
+        if (ogTitle) ogTitle.content=headingMeta[language].title;
+        if (ogDesc) ogDesc.content=headingMeta[language].description;
+        document.querySelector('#menu-toggle')?.setAttribute('aria-label',language==='ko'?'메뉴 열기':'Open menu');
+        document.querySelector('#back-top')?.setAttribute('aria-label',language==='ko'?'맨 위로 이동':'Back to top');
+        document.querySelectorAll('[data-rps]').forEach(b => b.setAttribute('aria-label',language==='ko'? `${moveKo[b.dataset.rps]} 선택`:`Choose ${b.dataset.rps}`));
+        if(lastGame){outcomes.textContent=formatOutcome(lastGame)}
+        else outcomes.textContent=language==='ko'?'가위바위보 중 하나를 선택하세요':'Choose your move to begin';
+        // The numeric scoreboard is retained while changing labels.
+        if(gameRecord){const sc=gameRecord.textContent.match(/\d+/g)||['0','0','0'];gameRecord.textContent=language==='ko'? `${sc[0]}승 · ${sc[1]}패 · ${sc[2]}무`: `${sc[0]} W · ${sc[1]} L · ${sc[2]} D`;gameRecord.setAttribute('aria-label',language==='ko'?'게임 전적: 승리, 패배, 무승부':'Game record: wins, losses, draws');}
+        try{localStorage.setItem('shadi-portfolio-lang',language)}catch(e){}
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.siteLang)));
+      const urlLang=new URLSearchParams(location.search).get('lang');
+      let stored=null;
+      try{stored=localStorage.getItem('shadi-portfolio-lang')}catch(e){}
+      applyLanguage(urlLang==='en'||urlLang==='ko'?urlLang:(stored==='en'||stored==='ko'?stored:'en'));
+    })();
+  </script>
+</body>
+</html>
